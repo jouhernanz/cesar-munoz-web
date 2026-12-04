@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>César Muñoz, presentador de televisión</title>
+  <meta name="description" content="César Muñoz, presentador de televisión y creador digital. Fotos y contacto.">
+  <meta name="theme-color" content="#142140">
+  <meta property="og:title" content="César Muñoz, presentador de televisión">
+  <meta property="og:image" content="assets/img/hero.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Prepara las animaciones; si main.js no llega a cargar, la página se muestra igualmente.
+    document.documentElement.classList.add("js");
+    addEventListener("load", function () { if (!window.siteReady) document.documentElement.classList.remove("js"); });
+  </script>
+</head>
+<body>
+
+  <!-- Fondo fijo de toda la página: la foto se difumina hasta un color liso al bajar -->
+  <div class="bg" aria-hidden="true">
+    <picture class="bg__media">
+      <!-- Sustituye hero-movil.jpg (vertical) y hero.jpg (horizontal) por las fotos reales -->
+      <source media="(max-width: 760px)" srcset="assets/img/hero-movil.jpg">
+      <img src="assets/img/hero.jpg" alt="" width="2400" height="1500" fetchpriority="high">
+    </picture>
+  </div>
+
+  <!-- Barra compacta: aparece al bajar a la galería -->
+  <header class="bar" aria-label="Accesos rápidos">
+    <a class="bar__name" href="#top">César Muñoz</a>
+    <nav class="bar__links" aria-label="Menú (barra)">
+      <a class="link" href="https://www.instagram.com/zesarm/" target="_blank" rel="noopener">Instagram</a>
+      <a class="link" href="https://x.com/zesarm" target="_blank" rel="noopener">X</a>
+      <a class="btn btn--small" href="mailto:zesarm@sptalents.com">Contacta</a>
+    </nav>
+  </header>
+
+  <!-- Portada: la foto es la página -->
+  <section class="front" id="top">
+    <div class="front__title">
+      <p class="live"><span class="live__dot" aria-hidden="true"></span>En directo… y en la vida</p>
+      <h1 class="name" aria-label="César Muñoz">
+        <span class="name__line"><span>César</span></span>
+        <span class="name__line"><span>Muñoz</span></span>
+      </h1>
+      <p class="role">Presentador de televisión y creador digital</p>
+    </div>
+
+    <!-- Menú lateral -->
+    <nav class="side" aria-label="Menú">
+      <ul class="menu">
+        <li>
+          <a class="menu__row" href="https://www.instagram.com/zesarm/" target="_blank" rel="noopener">
+            Instagram <span class="menu__icon menu__icon--out" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <button class="menu__row" type="button" aria-expanded="false" aria-controls="contacta">
+            Contacta <span class="menu__icon menu__icon--plus" aria-hidden="true"></span>
+          </button>
+          <div class="menu__panel" id="contacta">
+            <div class="menu__panel-inner">
+              <p>Para colaboraciones, prensa y televisión:</p>
+              <a class="btn" href="mailto:zesarm@sptalents.com">zesarm@sptalents.com</a>
+              <p class="menu__note">Representación: SP Talents</p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <a class="menu__row" href="https://x.com/zesarm" target="_blank" rel="noopener">
+            X <span class="menu__icon menu__icon--out" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a class="menu__row" href="#galeria">
+            Galería <span class="menu__icon menu__icon--down" aria-hidden="true"></span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </section>
+
+  <main id="galeria">
+    <div class="intro">
+      <h2 class="intro__title">Galería</h2>
+      <p class="intro__bio">
+        <!-- Texto provisional: sustitúyelo por la bio aprobada por el cliente -->
+        Comunicador de plató y de calle. Del concurso a la entrevista improvisada,
+        con el mismo tono delante de la cámara: cercano, rápido y con ganas de jugar.
+      </p>
+    </div>
+
+    <!--
+      Galería. Para cambiar una foto, sustituye el archivo en assets/img/
+      con el mismo nombre, o cambia src, alt y figcaption.
+      Proporción del hueco: clases r-4x5, r-3x4, r-2x3, r-1x1, r-16x9, r-scope (2.39:1).
+      Posición en la cuadrícula: clases g-1 … g-9.
+    -->
+    <section class="gallery" aria-label="Fotos">
+
+      <figure class="shot g-1 r-4x5">
+        <button class="shot__open" type="button" aria-label="Ampliar: retrato">
+          <img src="assets/img/retrato-01.jpg" alt="Retrato de César Muñoz" loading="lazy" width="1600" height="2000">
+        </button>
+        <figcaption>Retrato, 2025</figcaption>
+      </figure>
+
+      <figure class="shot g-2 r-scope">
+        <button class="shot__open" type="button" aria-label="Ampliar: en plató">
+          <img src="assets/img/fotograma-01.jpg" alt="César Muñoz presentando en plató" loading="lazy" width="2390" height="1000">
+        </button>
+        <figcaption>En plató, concurso de televisión</figcaption>
+      </figure>
+
+      <figure class="shot g-3 r-3x4">
+        <button class="shot__open" type="button" aria-label="Ampliar: portada de programa">
+          <img src="assets/img/retrato-02.jpg" alt="César Muñoz en una portada de programa" loading="lazy" width="1500" height="2000">
+        </button>
+        <figcaption>Portada de programa</figcaption>
+      </figure>
+
+      <figure class="shot g-4 r-16x9">
+        <button class="shot__open" type="button" aria-label="Ampliar: entrevista">
+          <img src="assets/img/fotograma-02.jpg" alt="César Muñoz durante una entrevista" loading="lazy" width="1920" height="1080">
+        </button>
+        <figcaption>Entrevista en formato vídeo</figcaption>
+      </figure>
+
+      <figure class="shot g-5 r-4x5">
+        <button class="shot__open" type="button" aria-label="Ampliar: retrato en rojo">
+          <img src="assets/img/retrato-03.jpg" alt="Retrato de César Muñoz con fondo rojo" loading="lazy" width="1600" height="2000">
+        </button>
+        <figcaption>Sesión de fotos, 2025</figcaption>
+      </figure>
+
+      <figure class="shot g-6 r-2x3">
+        <button class="shot__open" type="button" aria-label="Ampliar: photocall">
+          <img src="assets/img/retrato-04.jpg" alt="César Muñoz de cuerpo entero en un photocall" loading="lazy" width="1334" height="2000">
+        </button>
+        <figcaption>Photocall de unos premios</figcaption>
+      </figure>
+
+      <figure class="shot g-7 r-scope">
+        <button class="shot__open" type="button" aria-label="Ampliar: gala en directo">
+          <img src="assets/img/fotograma-03.jpg" alt="César Muñoz en el escenario de una gala" loading="lazy" width="2390" height="1000">
+        </button>
+        <figcaption>Gala en directo</figcaption>
+      </figure>
+
+      <figure class="shot g-8 r-1x1">
+        <button class="shot__open" type="button" aria-label="Ampliar: retrato en azul">
+          <img src="assets/img/retrato-05.jpg" alt="Retrato de César Muñoz con camisa azul" loading="lazy" width="1800" height="1800">
+        </button>
+        <figcaption>Retrato, 2024</figcaption>
+      </figure>
+
+      <figure class="shot g-9 r-16x9">
+        <button class="shot__open" type="button" aria-label="Ampliar: grabación en exterior">
+          <img src="assets/img/fotograma-04.jpg" alt="César Muñoz grabando en exterior" loading="lazy" width="1920" height="1080">
+        </button>
+        <figcaption>Grabación en exterior</figcaption>
+      </figure>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__name">César Muñoz</p>
+    <nav class="footer__links" aria-label="Menú (pie)">
+      <a class="link" href="https://www.instagram.com/zesarm/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn" href="mailto:zesarm@sptalents.com">Contacta</a>
+      <a class="link" href="https://x.com/zesarm" target="_blank" rel="noopener">X</a>
+      <a class="link" href="#top">Volver arriba</a>
+    </nav>
+    <p class="footer__note">Representación: SP Talents</p>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Imagen ampliada">
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" src="" alt="">
+      <figcaption class="lightbox__caption"></figcaption>
+    </figure>
+    <p class="lightbox__count" aria-live="polite"></p>
+    <button class="lightbox__btn lightbox__close" type="button">Cerrar</button>
+    <button class="lightbox__btn lightbox__prev" type="button" aria-label="Imagen anterior"></button>
+    <button class="lightbox__btn lightbox__next" type="button" aria-label="Imagen siguiente"></button>
+  </dialog>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
