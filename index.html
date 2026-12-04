@@ -166,6 +166,69 @@
       </figure>
 
     </section>
+
+    <!--
+      Entrevistas y prensa (lista editorial con foto flotante).
+      Cada entrada es un <li>. Cambia: href (enlace real), el título, el medio,
+      el año y la foto (assets/img/prensa-XX.jpg). Para enlaces externos añade
+      target="_blank" rel="noopener" al <a>.
+      En ordenador la foto sigue al cursor; en móvil se ve debajo de cada enlace.
+    -->
+    <section class="press" id="prensa" aria-labelledby="prensa-titulo">
+      <h2 class="press__heading" id="prensa-titulo">Entrevistas y prensa</h2>
+
+      <ul class="press__list">
+        <li>
+          <a class="press__item" href="#prensa">
+            <span class="press__title">Entrevista en revista</span>
+            <span class="press__meta">
+              <span class="press__cat">Prensa</span>
+              <span class="press__year">2025</span>
+              <svg class="press__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </span>
+            <img class="press__thumb" src="assets/img/prensa-01.jpg" alt="" loading="lazy" width="1000" height="1250">
+          </a>
+        </li>
+        <li>
+          <a class="press__item" href="#prensa">
+            <span class="press__title">Test de personalidad</span>
+            <span class="press__meta">
+              <span class="press__cat">Vídeo</span>
+              <span class="press__year">2025</span>
+              <svg class="press__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </span>
+            <img class="press__thumb" src="assets/img/prensa-02.jpg" alt="" loading="lazy" width="1000" height="1250">
+          </a>
+        </li>
+        <li>
+          <a class="press__item" href="#prensa">
+            <span class="press__title">Concurso en plató</span>
+            <span class="press__meta">
+              <span class="press__cat">Televisión</span>
+              <span class="press__year">2025</span>
+              <svg class="press__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </span>
+            <img class="press__thumb" src="assets/img/prensa-03.jpg" alt="" loading="lazy" width="1000" height="1250">
+          </a>
+        </li>
+        <li>
+          <a class="press__item" href="#prensa">
+            <span class="press__title">Alfombra roja de unos premios</span>
+            <span class="press__meta">
+              <span class="press__cat">Evento</span>
+              <span class="press__year">2024</span>
+              <svg class="press__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </span>
+            <img class="press__thumb" src="assets/img/prensa-04.jpg" alt="" loading="lazy" width="1000" height="1250">
+          </a>
+        </li>
+      </ul>
+
+      <!-- Foto flotante (solo ordenador); main.js la rellena -->
+      <div class="press__preview" aria-hidden="true">
+        <div class="press__frame"><img src="" alt=""></div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">

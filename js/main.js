@@ -57,6 +57,75 @@
     shots.forEach((s) => s.classList.add("is-visible"));
   }
 
+  /* ---------- Entrevistas y prensa: foto flotante que sigue al cursor ----------
+     Versión sin dependencias del componente EditorialHoverList (framer-motion):
+     muelle con rigidez 250 y amortiguación 25, como su useSpring. */
+  const press = document.querySelector(".press");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (press && finePointer) {
+    const preview = press.querySelector(".press__preview");
+    const previewImg = preview.querySelector("img");
+    const STIFFNESS = 250, DAMPING = 25;
+    let tx = 0, ty = 0, x = 0, y = 0, vx = 0, vy = 0;
+    let running = false, last = 0, visible = false;
+
+    const place = () => { preview.style.transform = `translate3d(${x}px, ${y}px, 0)`; };
+
+    function step(now) {
+      const dt = Math.min((now - last) / 1000, 1 / 30);
+      last = now;
+      vx += (-STIFFNESS * (x - tx) - DAMPING * vx) * dt;
+      vy += (-STIFFNESS * (y - ty) - DAMPING * vy) * dt;
+      x += vx * dt;
+      y += vy * dt;
+      place();
+      if (Math.abs(x - tx) + Math.abs(y - ty) + Math.abs(vx) + Math.abs(vy) > 0.2) {
+        requestAnimationFrame(step);
+      } else {
+        x = tx; y = ty; place();
+        running = false;
+      }
+    }
+
+    function moveTo(nx, ny) {
+      tx = nx; ty = ny;
+      if (!visible || reduceMotion) { x = tx; y = ty; vx = vy = 0; place(); return; }
+      if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+    }
+
+    function show(item) {
+      const thumb = item.querySelector(".press__thumb");
+      if (thumb && previewImg.getAttribute("src") !== thumb.getAttribute("src")) {
+        previewImg.src = thumb.getAttribute("src");
+      }
+      preview.classList.add("is-visible");
+      visible = true;
+    }
+
+    function hide() {
+      preview.classList.remove("is-visible");
+      visible = false;
+    }
+
+    press.addEventListener("pointermove", (e) => moveTo(e.clientX + 24, e.clientY - 120));
+
+    press.querySelectorAll(".press__item").forEach((item) => {
+      item.addEventListener("pointerenter", (e) => { moveTo(e.clientX + 24, e.clientY - 120); show(item); });
+      item.addEventListener("pointerleave", hide);
+      // Con teclado: la foto aparece junto al enlace enfocado
+      item.addEventListener("focus", () => {
+        const r = item.getBoundingClientRect();
+        hide();
+        moveTo(Math.min(r.right - 300, window.innerWidth - 300), r.top - 120);
+        show(item);
+      });
+      item.addEventListener("blur", hide);
+    });
+
+    window.addEventListener("scroll", () => { if (visible && !press.matches(":hover")) hide(); }, { passive: true });
+  }
+
   /* ---------- Lightbox ---------- */
   const box = document.querySelector(".lightbox");
   if (!box || typeof box.showModal !== "function") return; // sin <dialog>: la página sigue siendo usable

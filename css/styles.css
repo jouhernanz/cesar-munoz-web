@@ -467,6 +467,134 @@ a { color: inherit; }
 }
 
 /* =========================================================
+   Entrevistas y prensa: lista editorial con foto flotante
+   ========================================================= */
+.press {
+  max-width: 64rem;
+  margin: clamp(6rem, 12vw, 10rem) auto 0;
+  padding: 0 var(--gutter);
+}
+
+.press__heading {
+  margin: 0 0 1.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.press__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--linea);
+}
+
+.press__list > li { border-bottom: 1px solid var(--linea); }
+
+.press__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding: 1.4rem 0;
+  color: var(--texto);
+  text-decoration: none;
+  transition: padding 0.35s var(--ease), color 0.25s;
+}
+
+.press__title {
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  opacity: 0.88;
+  transition: opacity 0.25s;
+}
+
+.press__meta {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.8125rem;
+  color: var(--nube);
+}
+
+.press__icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s var(--ease), color 0.25s;
+}
+
+.press__item:hover,
+.press__item:focus-visible { padding-inline: 0.75rem; }
+.press__item:hover .press__title,
+.press__item:focus-visible .press__title { opacity: 1; }
+.press__item:hover .press__icon,
+.press__item:focus-visible .press__icon { color: var(--foco); transform: translate(3px, -3px); }
+
+/* Foto bajo cada enlace: solo en pantallas táctiles (sin cursor) */
+.press__thumb {
+  display: none;
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 30%;
+  background: rgb(74 120 181 / 0.3);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .press__item { padding: 1.25rem 0; }
+  .press__item:hover, .press__item:focus-visible { padding-inline: 0; }
+  .press__thumb { display: block; margin-top: 0.25rem; }
+  .press__preview { display: none; }
+}
+
+/* Foto flotante que sigue al cursor (posición con efecto muelle en main.js) */
+.press__preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.press__frame {
+  width: 16rem;
+  height: 20rem;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow: 0 30px 70px rgb(0 0 0 / 0.45);
+  opacity: 0;
+  transform: scale(0.85);
+  filter: blur(8px);
+  transition: opacity 0.2s ease, transform 0.25s var(--ease), filter 0.3s var(--ease);
+}
+
+.press__preview.is-visible .press__frame {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+.press__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 560px) {
+  .press__cat { display: none; }
+}
+
+/* =========================================================
    Pie
    ========================================================= */
 .footer {

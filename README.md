@@ -32,6 +32,13 @@ assets/img/       imágenes de prueba para sustituir
    colaboraciones de su perfil), X (`x.com/zesarm`) y Galería (baja a las fotos).
    Confirma con el cliente qué correo quiere mostrar.
 
+4. **Entrevistas y prensa** (sección `#prensa`, al final de la galería): cada
+   entrevista es un `<li>` en `index.html`. Cambia el `href` por el enlace real
+   (y añade `target="_blank" rel="noopener"`), el título, el medio, el año y la
+   foto `assets/img/prensa-XX.jpg`. En ordenador la foto sigue al cursor; en
+   móvil aparece debajo de cada enlace. Es una versión sin dependencias del
+   componente EditorialHoverList (no hace falta React ni framer-motion).
+
 Para añadir o quitar fotos, copia o borra un bloque `<figure class="shot …">`.
 La posición en la cuadrícula la dan las clases `g-1` … `g-9` en `css/styles.css`.
 
