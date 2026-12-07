@@ -65,7 +65,11 @@
   const lightboxOpen = () => document.querySelector(".lightbox")?.open;
 
   function layout() {
-    const card = ring.getBoundingClientRect().width || 200;
+    // offsetWidth es el ancho real de la foto. getBoundingClientRect mide el
+    // anillo ya girado en 3D y da otro número: en el iPhone, cada vez que la
+    // barra del navegador cambia de tamaño (resize) el radio encogía un poco
+    // más hasta que las fotos acababan amontonadas.
+    const card = ring.offsetWidth || 200;
     // Radio para que las fotos queden casi tocándose, con un pequeño hueco
     const radius = (card * 1.12) / (2 * Math.tan(Math.PI / n));
     gallery.style.setProperty("--step", `${step}deg`);

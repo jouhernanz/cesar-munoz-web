@@ -264,7 +264,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero__last--hueco {
   fill: #000;
   stroke: #000;
-  stroke-width: 1.6px;
+  stroke-width: 0.6px;
   stroke-linejoin: round;
 }
 
@@ -506,8 +506,8 @@ main,
 .gallery__nav:hover { background: rgb(242 239 233 / 0.12); border-color: rgb(242 239 233 / 0.45); }
 
 /* Entrada: el anillo aparece enfocándose al llegar a la galería */
-.js .ring__stage { opacity: 0; filter: blur(14px); transition: opacity 1s var(--ease), filter 1.2s var(--ease); }
-.js .gallery.is-visible .ring__stage { opacity: 1; filter: none; }
+.js .ring__stage { opacity: 0; transition: opacity 1s var(--ease); }
+.js .gallery.is-visible .ring__stage { opacity: 1; }
 
 /* =========================================================
    Entrevistas y prensa: lista editorial con foto flotante
@@ -887,5 +887,5 @@ main,
   }
   html { scroll-behavior: auto; }
   .hero__photo { position: absolute; filter: none; opacity: 1; }
-  .js .ring__stage { opacity: 1; filter: none; }
+  .js .ring__stage { opacity: 1; }
 }
