@@ -8,7 +8,7 @@
   --plato: #080808;     /* negro: color de base */
   --grafito: #161616;   /* superficies y fondo de carga de las fotos */
   --directo: #e1283c;   /* punto "en directo" */
-  --foco: #c9a27e;      /* bronce: interacción y enlaces al pasar */
+  --foco: #c9a27e;      /* champán: el único acento (etiquetas, botones, contador) */
   --texto: #f2efe9;     /* blanco cálido */
   --nube: #9b9893;      /* gris cálido: texto secundario */
   --linea: rgb(242 239 233 / 0.14);
@@ -70,7 +70,7 @@ a { color: inherit; }
 .btn {
   display: inline-block;
   padding: 0.55em 1.1em 0.6em;
-  border: 1px solid currentColor;
+  border: 1px solid var(--foco);
   border-radius: 999px;
   font-size: 0.8125rem;
   text-decoration: none;
@@ -329,7 +329,7 @@ a { color: inherit; }
   align-items: center;
   gap: 0.7em;
   padding: 0.6em 1.2em;
-  border: 1px solid rgb(242 239 233 / 0.3);
+  border: 1px solid rgb(201 162 126 / 0.7); /* champán */
   border-radius: 999px;
   background: rgb(8 8 8 / 0.35);
   -webkit-backdrop-filter: blur(10px);
@@ -342,15 +342,17 @@ a { color: inherit; }
   transition: background 0.25s, color 0.25s, border-color 0.25s;
 }
 
-.pill:hover { background: var(--texto); border-color: var(--texto); color: var(--plato); }
+.pill:hover { background: var(--foco); border-color: var(--foco); color: var(--plato); }
 
 .pill__arrow {
   width: 0.45em;
   height: 0.45em;
   border-right: 1px solid currentColor;
   border-bottom: 1px solid currentColor;
+  color: var(--foco);
   transform: translateY(-0.15em) rotate(45deg);
 }
+.pill:hover .pill__arrow { color: inherit; }
 
 /* =========================================================
    Galería (sobre el fondo ya difuminado)
@@ -382,6 +384,7 @@ main,
 .intro__title {
   grid-area: title;
   margin: 0;
+  color: var(--foco);
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -476,7 +479,7 @@ main,
   font-size: 0.75rem;
   color: var(--nube);
 }
-.gallery__count { margin-left: 0.5em; opacity: 0.6; font-variant-numeric: tabular-nums; }
+.gallery__count { margin-left: 0.5em; color: var(--foco); font-variant-numeric: tabular-nums; }
 
 .gallery__nav {
   display: grid;
@@ -509,6 +512,7 @@ main,
 
 .press__heading {
   margin: 0 0 1.5rem;
+  color: var(--foco);
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.08em;
