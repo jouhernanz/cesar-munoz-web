@@ -22,7 +22,7 @@ assets/img/       imágenes de prueba para sustituir
      detrás de él. Si cambias la portada, hay que rehacer también el recorte
      (por ejemplo, en iPhone: mantener pulsado sobre la persona en Fotos →
      Copiar, o con remove.bg).
-   - `retrato-*.jpg` y `fotograma-*.jpg`: galería. En el carrusel todas se
+   - `galeria-01.jpg` … `galeria-10.jpg`: galería. En el carrusel todas se
      recortan a vertical 4:5 (centradas); en el lightbox se ven enteras.
    Tamaño recomendado: lado largo de 1600 a 2400 px, JPG calidad 75–80.
 2. **Textos** en `index.html`:
