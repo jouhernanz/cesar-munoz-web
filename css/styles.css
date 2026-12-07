@@ -260,6 +260,9 @@ a { color: inherit; }
   font-size: 0.74em;
   line-height: 1;
   white-space: nowrap;
+  /* borde negro: donde cruza CÉSAR, lo corta y se separan las dos letras */
+  -webkit-text-stroke: 0.07em var(--plato);
+  paint-order: stroke fill;
 }
 
 .js .hero__name { animation: name-in 1.4s var(--ease) 0.3s backwards; }
