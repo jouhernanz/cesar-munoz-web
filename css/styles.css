@@ -2,7 +2,7 @@
    César Muñoz: tokens
    Paleta negra, como el fondo y el traje de su foto de portada:
    negro, grafito, blanco cálido y bronce (su pelo y su barba).
-   Anton para el nombre gigante; Instrument Sans para todo lo demás.
+   Cormorant Garamond para el nombre; Special Elite (máquina de escribir) para todo lo demás.
    ========================================================= */
 :root {
   --plato: #080808;     /* negro: color de base */
@@ -13,8 +13,8 @@
   --nube: #9b9893;      /* gris cálido: texto secundario */
   --linea: rgb(242 239 233 / 0.14);
 
-  --display: "Anton", "Impact", "Arial Narrow", sans-serif;
-  --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --display: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --sans: "Special Elite", "Courier New", Courier, monospace;
 
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --gap: clamp(0.75rem, 2vw, 1.5rem);
@@ -114,7 +114,7 @@ a { color: inherit; }
 }
 
 /* Mismo estilo diminuto que el menú de la portada */
-.bar { font-size: 0.625rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.bar { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .bar .bar__name { font-family: var(--display); font-size: 0.875rem; font-weight: 400; letter-spacing: 0.06em; }
 .bar .link, .bar .btn { font-size: inherit; }
 
@@ -149,9 +149,9 @@ a { color: inherit; }
   justify-content: space-between;
   gap: 1rem;
   padding: 1.1rem var(--gutter);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -175,111 +175,73 @@ a { color: inherit; }
 
 .js .top { animation: fade 1s ease 0.9s backwards; }
 
-/* Foto y recorte: mismo tamaño y posición exactos */
-.hero__layer {
+/* Foto de César a la izquierda: sin recorte, se funde con el negro
+   por arriba y por la derecha */
+.hero__photo {
   position: absolute;
-  left: 50%;
-  /* De busto, como la referencia: la foto es más alta que la pantalla y se
-     corta por abajo, con la cabeza cerca del menú */
-  bottom: -30%;
-  height: 124%;
-  width: auto;
-  max-width: none;
-  aspect-ratio: 828 / 1024;
-  transform: translateX(-50%);
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  width: min(62vw, 140svh);
+  height: 90svh;
   filter: blur(calc(var(--p) * 14px));
   -webkit-mask-image:
-    linear-gradient(to right, transparent, #000 22%, #000 78%, transparent),
-    linear-gradient(to bottom, transparent, #000 10%, #000 46%, transparent 76%);
+    linear-gradient(to right, #000 52%, transparent 97%),
+    linear-gradient(to bottom, transparent, #000 22%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent, #000 22%, #000 78%, transparent),
-    linear-gradient(to bottom, transparent, #000 10%, #000 46%, transparent 76%);
+    linear-gradient(to right, #000 52%, transparent 97%),
+    linear-gradient(to bottom, transparent, #000 22%);
   mask-composite: intersect;
 }
 
-.hero__photo { z-index: 1; }
-
-/* El recorte casi no se difumina a los lados: si no, las letras se verían
-   a través de sus brazos */
-.hero__cut {
-  z-index: 3;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
-    linear-gradient(to bottom, transparent 0.5%, #000 4%, #000 46%, transparent 76%);
-  mask-image:
-    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
-    linear-gradient(to bottom, transparent 0.5%, #000 4%, #000 46%, transparent 76%);
+.hero__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 12% 18%;
 }
 
-.js .hero__layer { animation: focus-in 1.6s var(--ease) backwards; }
+.js .hero__photo { animation: focus-in 1.6s var(--ease) backwards; }
 @keyframes focus-in { from { opacity: 0; filter: blur(24px); } }
 
-/* El nombre: letras altísimas, de gris a negro */
-.hero__name {
+/* Nombre, texto y botón en el espacio negro de la derecha */
+.hero__text {
   position: absolute;
-  inset: 0;
-  z-index: 2;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.16em;
-  padding-top: 4svh; /* deja ver enteras la tilde de la É y la de la Ñ */
-  font-family: var(--display);
-  font-size: 16.4vw;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.005em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: calc(1 - var(--p) * 1.1);
-  translate: 0 calc(var(--p) * -6svh);
-}
-
-.hero__word {
-  display: inline-block;
-  transform: scaleY(3.1);
-  /* gris claro arriba que se desvanece hacia abajo, como en la referencia */
-  background: linear-gradient(to bottom, #8f8d8a 0%, #5a5855 35%, rgb(40 39 38 / 0.7) 72%, rgb(8 8 8 / 0) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.js .hero__word { animation: name-in 1.4s var(--ease) 0.2s backwards; }
-.js .hero__word + .hero__word { animation-delay: 0.32s; }
-@keyframes name-in { from { opacity: 0; translate: 0 8%; } }
-
-/* Texto y botón abajo, delante de él */
-.front__title {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: clamp(1.5rem, 5svh, 3rem);
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0 var(--gutter);
-  text-align: center;
+  top: 50%;
+  right: var(--gutter);
+  z-index: 3;
+  width: min(38vw, 32rem);
+  transform: translateY(-50%);
   opacity: calc(1 - var(--p) * 1.4);
 }
 
-/* Etiqueta pequeña de "en directo", en la esquina inferior izquierda */
+.hero__name {
+  margin: 0 0 1.1rem;
+  font-family: var(--display);
+  font-size: clamp(2.75rem, 5.2vw, 5.5rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--texto);
+}
+
+.js .hero__name { animation: name-in 1.4s var(--ease) 0.3s backwards; }
+@keyframes name-in { from { opacity: 0; translate: 0 0.3em; } }
+
+/* Etiqueta pequeña de "en directo", en la esquina inferior derecha */
 .onair {
   position: absolute;
-  left: var(--gutter);
+  right: var(--gutter);
   bottom: clamp(1.5rem, 5svh, 3rem);
   z-index: 5;
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
   margin: 0;
-  font-size: 0.625rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--texto);
   opacity: calc(1 - var(--p) * 1.4);
@@ -288,12 +250,11 @@ a { color: inherit; }
 .onair .live__dot { width: 0.55em; height: 0.55em; }
 
 .role {
-  margin: 0 0 1.2rem;
-  max-width: 34ch;
-  font-size: 0.8125rem;
-  line-height: 1.45;
+  margin: 0 0 1.6rem;
+  max-width: 30ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
   color: var(--nube);
-  text-shadow: 0 1px 12px rgb(0 0 0 / 0.8);
 }
 
 .js .onair,
@@ -329,8 +290,8 @@ a { color: inherit; }
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: var(--texto);
-  font-size: 0.625rem;
-  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
   transition: background 0.25s, color 0.25s, border-color 0.25s;
@@ -752,27 +713,34 @@ a { color: inherit; }
   .intro { grid-template-columns: 1fr; }
 }
 
-/* Móvil: foto grande y el nombre en una sola línea, más estirado en alto */
+/* Móvil: foto arriba, que se funde hacia abajo, y el nombre debajo */
 @media (max-width: 760px) {
   .top__links { gap: 0.9rem; }
-  /* en móvil la etiqueta sube a la esquina de arriba, bajo el nombre */
-  .onair { top: 3.1rem; bottom: auto; }
-  .hero__layer { height: 106%; bottom: -31%; }
-  /* en móvil la foto se funde antes, para que el texto de abajo se lea */
+  /* en móvil la etiqueta va abajo a la derecha, a la altura del botón */
+  .onair { bottom: calc(clamp(2rem, 6svh, 3.5rem) + 0.7rem); }
   .hero__photo {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 38%, transparent 60%);
-    mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 38%, transparent 60%);
+    top: 3rem; /* la cabeza no toca el menú */
+    bottom: auto;
+    width: 100%;
+    height: 70svh;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 55%, transparent 98%);
+    mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 55%, transparent 98%);
   }
-  .hero__cut {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent 0.5%, #000 4%, #000 38%, transparent 60%);
-    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent 0.5%, #000 4%, #000 38%, transparent 60%);
+  .hero__photo img { object-position: 50% 20%; }
+  .hero__text {
+    top: auto;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: clamp(2rem, 6svh, 3.5rem);
+    width: auto;
+    transform: none;
   }
-  .hero__name { padding-top: 0; padding-bottom: 58svh; font-size: min(16.4vw, 7.6svh); }
-  .hero__word { transform: scaleY(3.4); }
+  .hero__name { font-size: clamp(2.5rem, 12vw, 3.5rem); margin-bottom: 0.7rem; }
+  .role { margin-bottom: 1.2rem; }
 }
 
 @media (max-width: 400px) {
-  .top { font-size: 0.5625rem; letter-spacing: 0.1em; }
+  .top { font-size: 0.6875rem; letter-spacing: 0.04em; }
   .top .top__logo { font-size: 0.75rem; }
   .top__links { gap: 0.7rem; }
 }
@@ -795,7 +763,6 @@ a { color: inherit; }
     transition-duration: 0.01ms !important;
   }
   html { scroll-behavior: auto; }
-  .hero__name { translate: none; }
-  .hero__layer { filter: none; }
+  .hero__photo { filter: none; }
   .js .ring__stage { opacity: 1; filter: none; }
 }

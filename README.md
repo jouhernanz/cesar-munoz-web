@@ -15,13 +15,9 @@ assets/img/       imágenes de prueba para sustituir
 
 1. **Fotos**: sustituye los archivos de `assets/img/` por las fotos reales
    **con el mismo nombre**. Cada imagen de prueba lleva escrito su nombre y tamaño.
-   - `portada.jpg`: foto de portada vertical, con César centrado y fondo
-     oscuro liso. Sirve para ordenador y móvil.
-   - `portada-recorte.png`: **la misma foto, del mismo tamaño, sin fondo**
-     (PNG transparente). Va encima del nombre gigante para que el nombre quede
-     detrás de él. Si cambias la portada, hay que rehacer también el recorte
-     (por ejemplo, en iPhone: mantener pulsado sobre la persona en Fotos →
-     Copiar, o con remove.bg).
+   - `portada-ancha.jpg`: portada en ordenador, horizontal, con César a la
+     izquierda y fondo oscuro liso: el nombre va en el hueco oscuro de la derecha.
+   - `portada-movil.jpg`: portada en móvil, vertical.
    - `galeria-01.jpg` … `galeria-10.jpg`: galería. En el carrusel todas se
      recortan a vertical 4:5 (centradas); en el lightbox se ven enteras.
    Tamaño recomendado: lado largo de 1600 a 2400 px, JPG calidad 75–80.
@@ -46,9 +42,11 @@ el anillo se recalcula solo para cualquier número de fotos.
 
 ## Efectos
 
-- Portada en tres capas: la foto, el nombre gigante (Anton, estirado en alto)
-  y César recortado encima, así el nombre queda detrás de él. La foto se funde
-  con el negro por los lados y por abajo. Al bajar, todo se difumina.
+- Portada: la foto de César a la izquierda, fundida con el negro, y su nombre
+  en el espacio oscuro de la derecha (en móvil, la foto arriba y el nombre
+  debajo). Al bajar, todo se difumina.
+- Tipografías: Cormorant Garamond para el nombre y Special Elite, de máquina
+  de escribir antigua, para todo lo demás.
 - Paleta negra (`:root` en `css/styles.css`): negro, grafito, blanco cálido,
   gris cálido, bronce para los enlaces al pasar el ratón y rojo para el punto
   "en directo".
