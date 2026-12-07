@@ -2,7 +2,7 @@
    César Muñoz: tokens
    Paleta negra, como el fondo y el traje de su foto de portada:
    negro, grafito, blanco cálido y bronce (su pelo y su barba).
-   Playfair Display (cursiva y redonda, de revista) para el nombre; Special Elite (máquina de escribir) para todo lo demás.
+   Playfair fina (cursiva y redonda, de revista) para el nombre; Special Elite (máquina de escribir) para todo lo demás.
    ========================================================= */
 :root {
   --plato: #080808;     /* negro: color de base */
@@ -13,7 +13,7 @@
   --nube: #9b9893;      /* gris cálido: texto secundario */
   --linea: rgb(242 239 233 / 0.14);
 
-  --display: "Playfair Display", "Didot", "Bodoni 72", Georgia, serif;
+  --display: "Playfair", "Playfair Display", "Didot", "Bodoni 72", Georgia, serif;
   --sans: "Special Elite", "Courier New", Courier, monospace;
 
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
@@ -222,7 +222,8 @@ a { color: inherit; }
   margin: 0 0 1.1rem;
   font-family: var(--display);
   font-size: clamp(3.75rem, 7.4vw, 8rem);
-  font-weight: 400;
+  font-weight: 300; /* trazo fino */
+  font-optical-sizing: auto; /* a tamaño grande, perfiles aún más finos */
   line-height: 0.92;
   letter-spacing: -0.02em;
   color: var(--texto);
