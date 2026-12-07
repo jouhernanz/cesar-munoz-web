@@ -12,8 +12,6 @@
   function onScroll() {
     const y = window.scrollY;
     const h = front ? front.offsetHeight : window.innerHeight;
-    // El fondo llega al color liso tras bajar 1,3 pantallas
-    root.style.setProperty("--bg", clamp01(y / (h * 1.3)).toFixed(3));
     if (front && !reduceMotion) front.style.setProperty("--p", clamp01(y / (h * 0.7)).toFixed(3));
     if (bar) bar.classList.toggle("is-shown", y > h * 0.85);
     ticking = false;
@@ -78,10 +76,13 @@
       const rel = ((i * step - angle) * Math.PI) / 180;
       const c = Math.cos(rel); // 1 de frente, -1 detrás
       if (c > bestCos) { bestCos = c; best = i; }
-      // Las de atrás, más oscuras y difuminadas: dan profundidad
-      const light = 0.28 + 0.72 * Math.max(0, c);
-      const blur = c < 0.2 ? (0.2 - c) * 4 : 0;
+      // Solo la de delante queda nítida: las de los lados se difuminan
+      // y se apagan cuanto más se alejan, y las de atrás casi desaparecen
+      const away = 1 - c; // 0 de frente, 2 detrás
+      const light = 0.3 + 0.7 * Math.max(0, c);
+      const blur = Math.min(away * 9, 10);
       s.style.filter = `brightness(${light.toFixed(3)}) blur(${blur.toFixed(2)}px)`;
+      s.style.opacity = (0.15 + 0.85 * Math.max(0, c) ** 1.5).toFixed(3);
     });
     if (best !== frontIdx) {
       if (frontIdx >= 0) shots[frontIdx].classList.remove("is-front");

@@ -1,24 +1,25 @@
 /* =========================================================
    César Muñoz: tokens
-   Paleta de su Instagram: azul de plató, denim, rojo de directo
-   y amarillo de sus portadas. Una sola tipografía, pequeña.
+   Paleta negra, como el fondo y el traje de su foto de portada:
+   negro, grafito, blanco cálido y bronce (su pelo y su barba).
+   Anton para el nombre gigante; Instrument Sans para todo lo demás.
    ========================================================= */
 :root {
-  --plato: #142140;     /* azul de plató: el color liso al que se funde la foto */
-  --denim: #4a78b5;     /* fondo de carga de las fotos */
+  --plato: #080808;     /* negro: color de base */
+  --grafito: #161616;   /* superficies y fondo de carga de las fotos */
   --directo: #e1283c;   /* punto "en directo" */
-  --foco: #f2c230;      /* interacción y botón de correo */
-  --texto: #f3f5f9;     /* texto principal */
-  --nube: #aab6cc;      /* texto secundario */
-  --linea: rgb(255 255 255 / 0.18);
+  --foco: #c9a27e;      /* bronce: interacción y enlaces al pasar */
+  --texto: #f2efe9;     /* blanco cálido */
+  --nube: #9b9893;      /* gris cálido: texto secundario */
+  --linea: rgb(242 239 233 / 0.14);
 
+  --display: "Anton", "Impact", "Arial Narrow", sans-serif;
   --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
 
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --gap: clamp(0.75rem, 2vw, 1.5rem);
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
 
-  --bg: 0; /* progreso del fondo (0 foto nítida, 1 color liso), lo pone main.js */
 }
 
 *,
@@ -78,47 +79,6 @@ a { color: inherit; }
 .btn:hover { background: var(--foco); border-color: var(--foco); color: var(--plato); }
 
 /* =========================================================
-   Fondo fijo: la foto acompaña todo el scroll
-   ========================================================= */
-.bg {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  height: 100lvh; /* evita saltos en móvil al ocultarse la barra del navegador */
-  overflow: hidden;
-  background: var(--plato);
-}
-
-.bg__media img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 40% 25%;
-  transform: scale(calc(1.04 + var(--bg) * 0.12));
-  filter: blur(calc(var(--bg) * 32px)) saturate(calc(1 - var(--bg) * 0.5));
-  will-change: transform, filter;
-}
-
-/* Al cargar, la foto pasa de desenfocada a nítida */
-.js .bg__media img { animation: focus-in 1.6s var(--ease) backwards; }
-
-@keyframes focus-in {
-  from { filter: blur(24px); transform: scale(1.12); }
-}
-
-/* Capa de color: casi transparente arriba, color liso al final */
-.bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to top, rgb(20 33 64 / 0.85), rgb(20 33 64 / 0) 45%),
-    rgb(20 33 64 / calc(0.1 + var(--bg) * 0.9));
-}
-
-/* =========================================================
    Barra compacta (aparece al bajar)
    ========================================================= */
 .bar {
@@ -130,7 +90,7 @@ a { color: inherit; }
   justify-content: space-between;
   gap: 1rem;
   padding: 0.75rem var(--gutter);
-  background: rgb(20 33 64 / 0.4);
+  background: rgb(8 8 8 / 0.4);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--linea);
@@ -153,6 +113,11 @@ a { color: inherit; }
   text-decoration: none;
 }
 
+/* Mismo estilo diminuto que el menú de la portada */
+.bar { font-size: 0.625rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.bar .bar__name { font-family: var(--display); font-size: 0.875rem; font-weight: 400; letter-spacing: 0.06em; }
+.bar .link, .bar .btn { font-size: inherit; }
+
 .bar__links {
   display: flex;
   align-items: center;
@@ -160,73 +125,168 @@ a { color: inherit; }
 }
 
 /* =========================================================
-   Portada: nombre sobre la foto y menú a un lado
+   Portada: foto centrada y nombre gigante DETRÁS de César
+   (capas: foto, nombre, recorte de César encima)
    ========================================================= */
 .front {
   --p: 0; /* progreso del scroll sobre la portada, lo pone main.js */
-  --side: clamp(16rem, 24vw, 22rem);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--side);
+  position: relative;
   height: 100svh;
-  min-height: 32rem;
+  min-height: 34rem;
+  overflow: hidden;
+  isolation: isolate;
+  /* halo gris detrás de él, como la luz de un estudio */
+  background: radial-gradient(ellipse 55% 65% at 50% 42%, #1d1d1e, var(--plato) 72%);
 }
 
-.front__title {
-  align-self: end;
-  padding: 0 var(--gutter) clamp(1.75rem, 5vh, 3.5rem);
-  opacity: calc(1 - var(--p) * 0.9);
-  transform: translateY(calc(var(--p) * -2rem));
-}
-
-.name {
-  margin: 0;
-  font-size: clamp(2.25rem, 5.5vw, 5rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.02em;
+/* Menú diminuto arriba */
+.top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem var(--gutter);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.name__line {
+.top a {
+  color: var(--texto);
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.2s, color 0.2s;
+}
+.top a:hover { opacity: 1; color: var(--foco); }
+
+.top .top__logo {
+  opacity: 1;
+  font-family: var(--display);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.top__links { display: flex; gap: clamp(1rem, 3vw, 2.75rem); }
+
+.js .top { animation: fade 1s ease 0.9s backwards; }
+
+/* Foto y recorte: mismo tamaño y posición exactos */
+.hero__layer {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 92%;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 828 / 1024;
+  transform: translateX(-50%);
+  filter: blur(calc(var(--p) * 14px));
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 22%, #000 78%, transparent),
+    linear-gradient(to bottom, transparent, #000 14%, #000 58%, transparent 97%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 22%, #000 78%, transparent),
+    linear-gradient(to bottom, transparent, #000 14%, #000 58%, transparent 97%);
+  mask-composite: intersect;
+}
+
+.hero__photo { z-index: 1; }
+
+/* El recorte casi no se difumina a los lados: si no, las letras se verían
+   a través de sus brazos */
+.hero__cut {
+  z-index: 3;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(to bottom, #000 58%, transparent 97%);
+  mask-image:
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(to bottom, #000 58%, transparent 97%);
+}
+
+.js .hero__layer { animation: focus-in 1.6s var(--ease) backwards; }
+@keyframes focus-in { from { opacity: 0; filter: blur(24px); } }
+
+/* El nombre: letras altísimas, de gris a negro */
+.hero__name {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.16em;
+  padding-bottom: 14svh;
+  font-family: var(--display);
+  font-size: 16.4vw;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: calc(1 - var(--p) * 1.1);
+  translate: 0 calc(var(--p) * -6svh);
+}
+
+.hero__word {
   display: inline-block;
-  overflow: hidden; /* máscara para la entrada */
-  padding-top: 0.08em; /* sitio para las tildes */
-  vertical-align: bottom;
+  transform: scaleY(2.35);
+  background: linear-gradient(to bottom, #8d8b88 0%, #4a4846 45%, #1a1a1a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.name__line > span { display: inline-block; }
+.js .hero__word { animation: name-in 1.4s var(--ease) 0.2s backwards; }
+.js .hero__word + .hero__word { animation-delay: 0.32s; }
+@keyframes name-in { from { opacity: 0; translate: 0 8%; } }
 
-.js .name__line > span {
-  transform: translateY(105%);
-  animation: rise 1s var(--ease) 0.35s forwards;
+/* Texto y botón abajo, delante de él */
+.front__title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(1.5rem, 5svh, 3rem);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--gutter);
+  text-align: center;
+  opacity: calc(1 - var(--p) * 1.4);
 }
-
-.js .name__line + .name__line > span { animation-delay: 0.45s; }
-
-@keyframes rise { to { transform: translateY(0); } }
 
 .live {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.4rem;
   font-size: 0.75rem;
   letter-spacing: 0.04em;
-  color: var(--nube);
+  color: var(--texto);
 }
 
 .role {
-  margin: 0.6rem 0 0;
-  font-size: 0.8125rem;
+  margin: 0 0 1.1rem;
+  font-size: 0.75rem;
   color: var(--nube);
 }
 
 .js .live,
-.js .role { opacity: 0; animation: fade 0.8s ease 0.9s forwards; }
+.js .role,
+.js .pill { opacity: 0; animation: fade 0.8s ease 0.9s forwards; }
 
 .live__dot {
-  width: 0.5rem;
-  height: 0.5rem;
+  width: 0.45rem;
+  height: 0.45rem;
   border-radius: 50%;
   background: var(--directo);
   box-shadow: 0 0 0 0 rgb(225 40 60 / 0.6);
@@ -240,130 +300,33 @@ a { color: inherit; }
 
 @keyframes fade { to { opacity: 1; } }
 
-/* ---------- Menú lateral ---------- */
-.side {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: var(--gutter) var(--gutter) clamp(1.75rem, 5vh, 3.5rem);
-  background: rgb(20 33 64 / 0.28);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  border-left: 1px solid var(--linea);
-  opacity: calc(1 - var(--p) * 0.9);
-}
-
-.js .side { animation: slide-in 1s var(--ease) 0.6s backwards; }
-
-@keyframes slide-in { from { transform: translateX(100%); } }
-
-.menu {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--linea);
-}
-
-.menu > li { border-bottom: 1px solid var(--linea); }
-
-.menu__row {
-  display: flex;
+.pill {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  width: 100%;
-  padding: 0.8rem 0;
-  border: 0;
-  background: none;
+  gap: 0.7em;
+  padding: 0.6em 1.2em;
+  border: 1px solid rgb(242 239 233 / 0.3);
+  border-radius: 999px;
+  background: rgb(8 8 8 / 0.35);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   color: var(--texto);
-  font: inherit;
-  font-size: 0.8125rem;
-  letter-spacing: 0.02em;
-  text-align: left;
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   text-decoration: none;
-  cursor: pointer;
-  transition: color 0.2s, padding 0.35s var(--ease);
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
 }
 
-.menu__row:hover { color: var(--foco); padding-left: 0.3rem; }
+.pill:hover { background: var(--texto); border-color: var(--texto); color: var(--plato); }
 
-/* Iconos dibujados con CSS */
-.menu__icon {
-  position: relative;
-  flex: none;
-  width: 0.6rem;
-  height: 0.6rem;
-  opacity: 0.8;
-  transition: transform 0.35s var(--ease);
-}
-
-.menu__icon--plus::before,
-.menu__icon--plus::after {
-  content: "";
-  position: absolute;
-  left: 0; top: 50%;
-  width: 100%; height: 1px;
-  background: currentColor;
-}
-
-.menu__icon--plus::after { transform: rotate(90deg); transition: transform 0.35s var(--ease); }
-[aria-expanded="true"] .menu__icon--plus::after { transform: rotate(0deg); }
-
-.menu__icon--out::before {
-  content: "";
-  position: absolute;
-  top: 0; right: 0;
-  width: 0.4rem; height: 0.4rem;
-  border-top: 1px solid currentColor;
+.pill__arrow {
+  width: 0.45em;
+  height: 0.45em;
   border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-0.15em) rotate(45deg);
 }
-
-.menu__icon--out::after {
-  content: "";
-  position: absolute;
-  left: 0; bottom: 0;
-  width: 0.8rem; height: 1px;
-  background: currentColor;
-  transform-origin: left center;
-  transform: rotate(-45deg);
-}
-
-.menu__icon--down::before {
-  content: "";
-  position: absolute;
-  inset: 0 0.1rem 0.2rem;
-  border-top: 1px solid currentColor;
-  border-right: 1px solid currentColor;
-  transform: rotate(135deg);
-}
-
-.menu__row:hover .menu__icon--out { transform: translate(2px, -2px); }
-.menu__row:hover .menu__icon--down { transform: translateY(2px); }
-
-/* Panel desplegable de Contacta */
-.menu__panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition: grid-template-rows 0.45s var(--ease), visibility 0s 0.45s;
-}
-
-.menu__panel.is-open {
-  grid-template-rows: 1fr;
-  visibility: visible;
-  transition: grid-template-rows 0.45s var(--ease);
-}
-
-.menu__panel-inner {
-  min-height: 0;
-  overflow: hidden;
-  font-size: 0.8125rem;
-  color: var(--nube);
-}
-
-.menu__panel-inner > :first-child { margin-top: 0; }
-.menu__panel-inner .btn { margin: 0.1rem 0 0.75rem; color: var(--texto); }
-.menu__note { margin: 0 0 1rem; font-size: 0.75rem; }
 
 /* =========================================================
    Galería (sobre el fondo ya difuminado)
@@ -436,9 +399,11 @@ a { color: inherit; }
   height: 100%;
   padding: 0;
   border: 0;
-  background: var(--plato);
+  overflow: hidden;
+  border-radius: clamp(0.9rem, 1.6vw, 1.5rem);  /* esquinas curvas */
+  background: var(--grafito);
   cursor: inherit;
-  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.35);
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.5);
 }
 .shot.is-front .shot__open { cursor: zoom-in; }
 
@@ -476,15 +441,15 @@ a { color: inherit; }
   width: 2.5rem;
   height: 2.5rem;
   padding: 0;
-  border: 1px solid rgb(243 245 249 / 0.2);
+  border: 1px solid rgb(242 239 233 / 0.2);
   border-radius: 50%;
-  background: rgb(243 245 249 / 0.04);
+  background: rgb(242 239 233 / 0.04);
   color: var(--texto);
   cursor: pointer;
   transition: background 0.3s, border-color 0.3s;
 }
 .gallery__nav svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
-.gallery__nav:hover { background: rgb(243 245 249 / 0.12); border-color: rgb(243 245 249 / 0.45); }
+.gallery__nav:hover { background: rgb(242 239 233 / 0.12); border-color: rgb(242 239 233 / 0.45); }
 
 /* Entrada: el anillo aparece enfocándose al llegar a la galería */
 .js .ring__stage { opacity: 0; filter: blur(14px); transition: opacity 1s var(--ease), filter 1.2s var(--ease); }
@@ -570,7 +535,7 @@ a { color: inherit; }
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: 50% 30%;
-  background: rgb(74 120 181 / 0.3);
+  background: var(--grafito);
 }
 
 @media (hover: none), (pointer: coarse) {
@@ -670,7 +635,7 @@ a { color: inherit; }
 }
 
 .lightbox::backdrop {
-  background: rgb(20 33 64 / 0.8);
+  background: rgb(8 8 8 / 0.8);
   -webkit-backdrop-filter: blur(22px);
   backdrop-filter: blur(22px);
 }
@@ -769,23 +734,25 @@ a { color: inherit; }
   .intro { grid-template-columns: 1fr; }
 }
 
-/* Móvil: nombre y menú abajo, sobre la foto */
+/* Móvil: el nombre en dos líneas, detrás de la cabeza */
 @media (max-width: 760px) {
-  .front {
-    display: flex;
+  .top__links { gap: 0.9rem; }
+  .hero__layer { height: 68%; bottom: 9%; }
+  .hero__name {
     flex-direction: column;
-    justify-content: flex-end;
+    gap: 0.42em;
+    padding-bottom: 38svh;
+    font-size: 33vw;
   }
-  .front__title { align-self: stretch; padding-bottom: 1.25rem; }
-  .side {
-    padding-top: 0;
-    background: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    border: 0;
-  }
-  .js .side { animation-name: fade; }
+  .hero__word { transform: scaleY(1.6); }
 }
+
+@media (max-width: 400px) {
+  .top { font-size: 0.5625rem; letter-spacing: 0.1em; }
+  .top .top__logo { font-size: 0.75rem; }
+  .top__links { gap: 0.7rem; }
+}
+
 
 @media (max-width: 560px) {
   .bar__links { gap: 1rem; }
@@ -804,7 +771,7 @@ a { color: inherit; }
     transition-duration: 0.01ms !important;
   }
   html { scroll-behavior: auto; }
-  .bg__media img { transform: none; }
-  .front__title, .side { transform: none; }
+  .hero__name { translate: none; }
+  .hero__layer { filter: none; }
   .js .ring__stage { opacity: 1; filter: none; }
 }

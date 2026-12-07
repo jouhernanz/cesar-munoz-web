@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>César Muñoz, presentador de televisión</title>
   <meta name="description" content="César Muñoz, presentador de televisión y creador digital. Fotos y contacto.">
-  <meta name="theme-color" content="#142140">
+  <meta name="theme-color" content="#080808">
   <meta property="og:title" content="César Muñoz, presentador de televisión">
-  <meta property="og:image" content="assets/img/hero.jpg">
+  <meta property="og:image" content="assets/img/portada.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script>
     // Prepara las animaciones; si main.js no llega a cargar, la página se muestra igualmente.
@@ -19,15 +19,6 @@
   </script>
 </head>
 <body>
-
-  <!-- Fondo fijo de toda la página: la foto se difumina hasta un color liso al bajar -->
-  <div class="bg" aria-hidden="true">
-    <picture class="bg__media">
-      <!-- Sustituye hero-movil.jpg (vertical) y hero.jpg (horizontal) por las fotos reales -->
-      <source media="(max-width: 760px)" srcset="assets/img/hero-movil.jpg">
-      <img src="assets/img/hero.jpg" alt="" width="1600" height="1000" fetchpriority="high">
-    </picture>
-  </div>
 
   <!-- Barra compacta: aparece al bajar a la galería -->
   <header class="bar" aria-label="Accesos rápidos">
@@ -39,49 +30,36 @@
     </nav>
   </header>
 
-  <!-- Portada: la foto es la página -->
+  <!--
+    Portada en tres capas: la foto, el nombre gigante y César recortado encima,
+    así el nombre queda DETRÁS de él.
+    - assets/img/portada.jpg: la foto (vertical, fondo oscuro liso).
+    - assets/img/portada-recorte.png: la misma foto, mismo tamaño, sin fondo
+      (PNG transparente). Si cambias la foto, cambia también el recorte.
+  -->
   <section class="front" id="top">
+    <nav class="top" aria-label="Menú">
+      <a class="top__logo" href="#top">César Muñoz</a>
+      <div class="top__links">
+        <a href="https://www.instagram.com/zesarm/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com/zesarm" target="_blank" rel="noopener">X</a>
+        <a href="mailto:zesarm@sptalents.com">Contacta</a>
+        <a href="#galeria">Galería</a>
+      </div>
+    </nav>
+
+    <img class="hero__layer hero__photo" src="assets/img/portada.jpg" alt="" width="828" height="1024" fetchpriority="high">
+    <h1 class="hero__name" aria-label="César Muñoz">
+      <span class="hero__word" aria-hidden="true">César</span>
+      <span class="hero__word" aria-hidden="true">Muñoz</span>
+    </h1>
+    <img class="hero__layer hero__cut" src="assets/img/portada-recorte.png" alt="César Muñoz, sonriente, con traje negro" width="828" height="1024">
+
     <div class="front__title">
       <p class="live"><span class="live__dot" aria-hidden="true"></span>En directo… y en la vida</p>
-      <h1 class="name" aria-label="César Muñoz">
-        <span class="name__line"><span>César</span></span>
-        <span class="name__line"><span>Muñoz</span></span>
-      </h1>
       <p class="role">Presentador de televisión y creador digital</p>
+      <a class="pill" href="#galeria">Ver galería <span class="pill__arrow" aria-hidden="true"></span></a>
     </div>
-
-    <!-- Menú lateral -->
-    <nav class="side" aria-label="Menú">
-      <ul class="menu">
-        <li>
-          <a class="menu__row" href="https://www.instagram.com/zesarm/" target="_blank" rel="noopener">
-            Instagram <span class="menu__icon menu__icon--out" aria-hidden="true"></span>
-          </a>
-        </li>
-        <li>
-          <button class="menu__row" type="button" aria-expanded="false" aria-controls="contacta">
-            Contacta <span class="menu__icon menu__icon--plus" aria-hidden="true"></span>
-          </button>
-          <div class="menu__panel" id="contacta">
-            <div class="menu__panel-inner">
-              <p>Para colaboraciones, prensa y televisión:</p>
-              <a class="btn" href="mailto:zesarm@sptalents.com">zesarm@sptalents.com</a>
-              <p class="menu__note">Representación: SP Talents</p>
-            </div>
-          </div>
-        </li>
-        <li>
-          <a class="menu__row" href="https://x.com/zesarm" target="_blank" rel="noopener">
-            X <span class="menu__icon menu__icon--out" aria-hidden="true"></span>
-          </a>
-        </li>
-        <li>
-          <a class="menu__row" href="#galeria">
-            Galería <span class="menu__icon menu__icon--down" aria-hidden="true"></span>
-          </a>
-        </li>
-      </ul>
-    </nav>
   </section>
 
   <main id="galeria">
