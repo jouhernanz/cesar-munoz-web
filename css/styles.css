@@ -267,19 +267,25 @@ a { color: inherit; }
   opacity: calc(1 - var(--p) * 1.4);
 }
 
-/* Titular grande y en negrita, delante de él */
-.headline {
+/* Etiqueta pequeña de "en directo", en la esquina inferior izquierda */
+.onair {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(1.5rem, 5svh, 3rem);
+  z-index: 5;
   display: inline-flex;
   align-items: center;
-  gap: 0.35em;
-  margin: 0 0 0.55rem;
-  font-size: clamp(1.75rem, 3.4vw, 3.25rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.005em;
+  gap: 0.6em;
+  margin: 0;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--texto);
+  opacity: calc(1 - var(--p) * 1.4);
 }
+
+.onair .live__dot { width: 0.55em; height: 0.55em; }
 
 .role {
   margin: 0 0 1.2rem;
@@ -290,10 +296,10 @@ a { color: inherit; }
   text-shadow: 0 1px 12px rgb(0 0 0 / 0.8);
 }
 
-.js .headline,
+.js .onair,
 .js .role,
 .js .pill { opacity: 0; animation: fade 0.8s ease 0.9s forwards; }
-.js .headline { animation-delay: 0.7s; }
+.js .onair { animation-delay: 0.7s; }
 
 .live__dot {
   flex: none;
@@ -749,6 +755,8 @@ a { color: inherit; }
 /* Móvil: foto grande y el nombre en una sola línea, más estirado en alto */
 @media (max-width: 760px) {
   .top__links { gap: 0.9rem; }
+  /* en móvil la etiqueta sube a la esquina de arriba, bajo el nombre */
+  .onair { top: 3.1rem; bottom: auto; }
   .hero__layer { height: 106%; bottom: -31%; }
   /* en móvil la foto se funde antes, para que el texto de abajo se lea */
   .hero__photo {
