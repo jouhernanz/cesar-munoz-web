@@ -19,9 +19,8 @@ assets/img/       imágenes de prueba para sustituir
      el tercio derecho con un panel translúcido y el nombre va abajo a la
      izquierda: centra la cara en la mitad izquierda, por arriba.
    - `hero-movil.jpg`: la misma portada en vertical para móvil (1200 × 1800).
-   - `retrato-*.jpg` y `fotograma-*.jpg`: galería. Si una foto tiene otra
-     proporción, se recorta sola para encajar en el hueco; para cambiar el hueco,
-     cambia la clase `r-…` del `<figure>` en `index.html`.
+   - `retrato-*.jpg` y `fotograma-*.jpg`: galería. En el carrusel todas se
+     recortan a vertical 4:5 (centradas); en el lightbox se ven enteras.
    Tamaño recomendado: lado largo de 1600 a 2400 px, JPG calidad 75–80.
 2. **Textos** en `index.html`:
    - la bio (marcada como texto provisional)
@@ -39,8 +38,8 @@ assets/img/       imágenes de prueba para sustituir
    móvil aparece debajo de cada enlace. Es una versión sin dependencias del
    componente EditorialHoverList (no hace falta React ni framer-motion).
 
-Para añadir o quitar fotos, copia o borra un bloque `<figure class="shot …">`.
-La posición en la cuadrícula la dan las clases `g-1` … `g-9` en `css/styles.css`.
+Para añadir o quitar fotos, copia o borra un bloque `<figure class="shot …">`:
+el anillo se recalcula solo para cualquier número de fotos.
 
 ## Efectos
 
@@ -48,8 +47,11 @@ La posición en la cuadrícula la dan las clases `g-1` … `g-9` en `css/styles.
   enfoca; al bajar se difumina poco a poco hasta quedar en azul liso (`--plato`).
   La distancia la controla `h * 1.3` en `js/main.js`.
 - Al llegar a la galería aparece una barra translúcida que difumina lo de debajo.
-- Cada foto de la galería se enfoca al entrar en pantalla; al pasar el ratón por
-  una, las demás se desenfocan.
+- La galería es un carrusel 3D en anillo que gira solo (se para con el ratón
+  encima). Se puede arrastrar, usar las flechas o el teclado; al tocar una foto
+  lateral viene al frente y la de delante se amplía. Las de atrás se ven más
+  oscuras. La velocidad es `speed` en `js/main.js`; el tamaño, `--card` en
+  `css/styles.css`.
 - Con el lightbox abierto, la página queda difuminada detrás.
 - Si el visitante tiene activado "reducir movimiento", todo esto se desactiva.
 
