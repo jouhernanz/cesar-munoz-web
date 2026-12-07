@@ -2,7 +2,7 @@
    César Muñoz: tokens
    Paleta negra, como el fondo y el traje de su foto de portada:
    negro, grafito, blanco cálido y bronce (su pelo y su barba).
-   Cormorant Garamond para el nombre; Special Elite (máquina de escribir) para todo lo demás.
+   Great Vibes (caligráfica) para el nombre; Special Elite (máquina de escribir) para todo lo demás.
    ========================================================= */
 :root {
   --plato: #080808;     /* negro: color de base */
@@ -13,7 +13,7 @@
   --nube: #9b9893;      /* gris cálido: texto secundario */
   --linea: rgb(242 239 233 / 0.14);
 
-  --display: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --display: "Great Vibes", "Pinyon Script", "Snell Roundhand", cursive;
   --sans: "Special Elite", "Courier New", Courier, monospace;
 
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
@@ -115,7 +115,7 @@ a { color: inherit; }
 
 /* Mismo estilo diminuto que el menú de la portada */
 .bar { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
-.bar .bar__name { font-family: var(--display); font-size: 0.875rem; font-weight: 400; letter-spacing: 0.06em; }
+.bar .bar__name { font-family: var(--display); font-size: 1.5rem; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1; }
 .bar .link, .bar .btn { font-size: inherit; }
 
 .bar__links {
@@ -166,9 +166,11 @@ a { color: inherit; }
 .top .top__logo {
   opacity: 1;
   font-family: var(--display);
-  font-size: 0.875rem;
+  font-size: 1.5rem;
   font-weight: 400;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
 }
 
 .top__links { display: flex; gap: clamp(1rem, 3vw, 2.75rem); }
@@ -220,10 +222,11 @@ a { color: inherit; }
 .hero__name {
   margin: 0 0 1.1rem;
   font-family: var(--display);
-  font-size: clamp(2.75rem, 5.2vw, 5.5rem);
-  font-weight: 300;
-  line-height: 0.95;
-  letter-spacing: -0.01em;
+  font-size: clamp(3.25rem, 6.2vw, 7rem);
+  white-space: nowrap; /* nombre y apellido en una sola línea */
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0;
   color: var(--texto);
 }
 
@@ -735,13 +738,13 @@ a { color: inherit; }
     width: auto;
     transform: none;
   }
-  .hero__name { font-size: clamp(2.5rem, 12vw, 3.5rem); margin-bottom: 0.7rem; }
+  .hero__name { font-size: clamp(2.75rem, 14.5vw, 4.25rem); margin-bottom: 0.4rem; }
   .role { margin-bottom: 1.2rem; }
 }
 
 @media (max-width: 400px) {
   .top { font-size: 0.6875rem; letter-spacing: 0.04em; }
-  .top .top__logo { font-size: 0.75rem; }
+  .top .top__logo { font-size: 1.3rem; }
   .top__links { gap: 0.7rem; }
 }
 
