@@ -638,6 +638,43 @@ main,
 }
 
 /* =========================================================
+   Página de biografía (biografia.html)
+   ========================================================= */
+.top--pagina { position: relative; }
+
+.bio {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 9vw, 7rem) var(--gutter) 0;
+}
+
+.bio__back {
+  color: var(--foco);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.bio__back:hover { color: var(--texto); }
+
+.bio__title {
+  margin: 1.5rem 0 clamp(2rem, 5vw, 3.5rem);
+  font-family: var(--display);
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-stretch: 62.5%;
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.bio__text {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.7;
+  color: var(--texto);
+}
+.bio__text p { margin: 0 0 1.2em; max-width: 62ch; }
+
+/* =========================================================
    Pie
    ========================================================= */
 .footer {
