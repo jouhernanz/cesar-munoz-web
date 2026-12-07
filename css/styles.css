@@ -216,7 +216,7 @@ a { color: inherit; }
 .hero__text {
   position: absolute;
   top: 50%;
-  left: 54%;
+  left: 60%;
   z-index: 3;
   width: max-content;
   transform: translate(-50%, -50%);
@@ -226,43 +226,40 @@ a { color: inherit; }
 /* Nombre como un logotipo: CÉSAR en mayúsculas altas y estrechas (estilo
    Didot) y "Muñoz" manuscrito con rúbricas cruzando la parte de abajo */
 .hero__lockup {
-  --ns: clamp(6rem, 11.5vw, 12.5rem); /* alto de las mayúsculas de CÉSAR */
-  position: relative;
+  --ns: clamp(7.2rem, 13.8vw, 15rem); /* alto de las mayúsculas de CÉSAR */
   margin-bottom: 1.2rem;
-  /* lo que "Muñoz" sobresale por la derecha y por abajo cuenta para centrar */
-  padding-right: calc(var(--ns) * 0.45);
-  padding-bottom: calc(var(--ns) * 0.32);
 }
 
-.hero__name {
-  margin: 0;
-  font-size: var(--ns);
-  font-weight: 400;
-  line-height: 1;
-  color: var(--texto);
+.hero__name { margin: 0; font-weight: 400; line-height: 0; }
+
+/* medidas del dibujo en unidades de --ns (100 = --ns) */
+.hero__logo {
+  display: block;
+  width: calc(var(--ns) * 2.944);
+  height: calc(var(--ns) * 1.24);
+  overflow: visible;
+  fill: var(--texto);
 }
 
 .hero__first {
-  display: block;
   font-family: var(--display);
+  font-size: 100px;
   font-stretch: 62.5%; /* la versión estrecha */
-  line-height: 0.92;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.5px;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .hero__last {
-  position: absolute;
-  left: calc(var(--ns) * 0.42);
-  top: calc(var(--ns) * 0.5);
   font-family: var(--script);
-  font-size: 0.74em;
-  line-height: 1;
-  white-space: nowrap;
-  /* borde negro: donde cruza CÉSAR, lo corta y se separan las dos letras */
-  -webkit-text-stroke: 0.07em var(--plato);
-  paint-order: stroke fill;
+  font-size: 74px;
+}
+
+/* el hueco: la misma palabra, algo más gruesa, borrando CÉSAR por debajo */
+.hero__last--hueco {
+  fill: #000;
+  stroke: #000;
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
 
 .js .hero__name { animation: name-in 1.4s var(--ease) 0.3s backwards; }
@@ -773,7 +770,7 @@ main,
     top: 3rem; /* la cabeza no toca el menú */
     bottom: auto;
     width: 100%;
-    height: 56svh;
+    height: 52svh;
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 55%, transparent 98%);
     mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 55%, transparent 98%);
   }
@@ -784,7 +781,7 @@ main,
     bottom: clamp(4.5rem, 12svh, 6.5rem);
     transform: translateX(-50%);
   }
-  .hero__lockup { --ns: clamp(4.5rem, 27vw, 7.5rem); }
+  .hero__lockup { --ns: clamp(5.4rem, 31vw, 8.5rem); }
   .role { font-size: 0.5rem; }
 }
 

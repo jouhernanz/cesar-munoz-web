@@ -54,7 +54,22 @@
 
     <div class="hero__text">
       <div class="hero__lockup">
-        <h1 class="hero__name"><span class="hero__first">César</span> <span class="hero__last">Muñoz</span></h1>
+        <h1 class="hero__name">
+            <span class="visually-hidden">César Muñoz</span>
+            <!-- "Muñoz" recorta un hueco en CÉSAR por donde lo cruza, así se ve el
+                 fondo de verdad entre las dos letras (un borde de color no casa con
+                 el degradado y la foto que hay detrás) -->
+            <svg class="hero__logo" viewBox="0 0 294.4 124" aria-hidden="true" focusable="false">
+              <defs>
+                <mask id="hueco-munoz" maskUnits="userSpaceOnUse" x="-100" y="-100" width="600" height="400">
+                  <rect x="-100" y="-100" width="600" height="400" fill="#fff"/>
+                  <text class="hero__last hero__last--hueco" x="42" y="106.8">Muñoz</text>
+                </mask>
+              </defs>
+              <text class="hero__first" x="0" y="84.8" mask="url(#hueco-munoz)">César</text>
+              <text class="hero__last" x="42" y="106.8">Muñoz</text>
+            </svg>
+          </h1>
       </div>
       <a class="pill" href="#galeria">Ver galería <span class="pill__arrow" aria-hidden="true"></span></a>
     </div>
