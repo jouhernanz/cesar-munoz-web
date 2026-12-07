@@ -264,11 +264,21 @@ a { color: inherit; }
 @keyframes name-in { from { opacity: 0; translate: 0 0.3em; } }
 
 /* Etiqueta pequeña de "en directo", en la esquina inferior derecha */
-.onair {
+/* Esquina inferior derecha: "en directo" y, debajo, a qué se dedica */
+.hero__corner {
   position: absolute;
   right: var(--gutter);
   bottom: clamp(1.5rem, 5svh, 3rem);
   z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  text-align: right;
+  opacity: calc(1 - var(--p) * 1.4);
+}
+
+.onair {
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
@@ -277,22 +287,19 @@ a { color: inherit; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--texto);
-  opacity: calc(1 - var(--p) * 1.4);
 }
 
 .onair .live__dot { width: 0.55em; height: 0.55em; }
 
 .role {
-  position: absolute;
-  left: 0.15em;
-  bottom: calc(100% - var(--ns) * 0.56);
   margin: 0;
   font-size: 0.5625rem;
   line-height: 1.35;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--texto);
+  color: var(--nube);
 }
+
 .js .onair,
 .js .role,
 .js .pill { opacity: 0; animation: fade 0.8s ease 0.9s forwards; }
@@ -755,8 +762,8 @@ main,
 /* Móvil: foto arriba, que se funde hacia abajo, y el nombre debajo */
 @media (max-width: 760px) {
   .top__links { gap: 0.9rem; }
-  /* en móvil la etiqueta va abajo a la derecha, a la altura del botón */
-  .onair { bottom: calc(clamp(2rem, 6svh, 3.5rem) + 0.7rem); }
+  /* en móvil la esquina de "en directo" baja un poco, a la altura del botón */
+  .hero__corner { bottom: clamp(1.75rem, 5svh, 3rem); }
   .hero__photo {
     top: 3rem; /* la cabeza no toca el menú */
     bottom: auto;
@@ -772,10 +779,8 @@ main,
     bottom: clamp(4.5rem, 12svh, 6.5rem);
     transform: translateX(-50%);
   }
-  .hero__lockup { --ns: clamp(4rem, 22vw, 6rem); margin-bottom: 1.2rem; padding-right: calc(var(--ns) * 0.9); }
-  /* el nombre manuscrito no pisa la etiqueta */
-  .hero__first { left: calc(var(--ns) * 1.15); }
-  .role { bottom: calc(100% - var(--ns) * 0.18); font-size: 0.5rem; }
+  .hero__lockup { --ns: clamp(4rem, 22vw, 6rem); margin-bottom: 1.2rem; }
+  .role { font-size: 0.5rem; }
 }
 
 @media (max-width: 400px) {
