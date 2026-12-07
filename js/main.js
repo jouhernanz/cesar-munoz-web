@@ -37,24 +37,182 @@
   }, { passive: true });
   onScroll();
 
-  /* ---------- Galería: cada foto se enfoca al entrar en pantalla ---------- */
-  const shots = [...document.querySelectorAll(".shot")];
+  /* ---------- Galería: carrusel 3D en anillo ----------
+     Gira solo; se puede arrastrar, usar las flechas o el teclado.
+     Al soltar se detiene en la foto más cercana. Tocar la de delante la amplía. */
+  const gallery = document.querySelector(".gallery");
+  const ring = gallery.querySelector(".ring");
+  const shots = [...gallery.querySelectorAll(".shot")];
+  const capText = gallery.querySelector(".gallery__text");
+  const capCount = gallery.querySelector(".gallery__count");
+  const n = shots.length;
+  const step = 360 / n;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  let angle = 0;          // giro actual del anillo, en grados
+  let target = null;      // giro al que se dirige (al pulsar flechas o soltar)
+  let velocity = 0;       // inercia tras arrastrar
+  let paused = false;     // ratón encima o lightbox abierto
+  let inView = false;
+  let dragging = false;
+  let frontIdx = -1;
+  const speed = 9;        // grados por segundo en reposo
+  const lightboxOpen = () => document.querySelector(".lightbox")?.open;
+
+  function layout() {
+    const card = ring.getBoundingClientRect().width || 200;
+    // Radio para que las fotos queden casi tocándose, con un pequeño hueco
+    const radius = (card * 1.12) / (2 * Math.tan(Math.PI / n));
+    gallery.style.setProperty("--step", `${step}deg`);
+    gallery.style.setProperty("--radius", `${radius}px`);
+    ring.dataset.radius = radius;
+    shots.forEach((s, i) => s.style.setProperty("--i", i));
+  }
+
+  function render() {
+    const radius = Number(ring.dataset.radius);
+    ring.style.transform = `translateZ(${-radius}px) rotateY(${-angle}deg)`;
+    let best = 0;
+    let bestCos = -2;
+    shots.forEach((s, i) => {
+      const rel = ((i * step - angle) * Math.PI) / 180;
+      const c = Math.cos(rel); // 1 de frente, -1 detrás
+      if (c > bestCos) { bestCos = c; best = i; }
+      // Las de atrás, más oscuras y difuminadas: dan profundidad
+      const light = 0.28 + 0.72 * Math.max(0, c);
+      const blur = c < 0.2 ? (0.2 - c) * 4 : 0;
+      s.style.filter = `brightness(${light.toFixed(3)}) blur(${blur.toFixed(2)}px)`;
+    });
+    if (best !== frontIdx) {
+      if (frontIdx >= 0) shots[frontIdx].classList.remove("is-front");
+      frontIdx = best;
+      shots[frontIdx].classList.add("is-front");
+      capText.textContent = shots[frontIdx].querySelector("figcaption").textContent;
+      capCount.textContent = `${frontIdx + 1} / ${n}`;
+      shots.forEach((s, i) => {
+        const btn = s.querySelector(".shot__open");
+        btn.tabIndex = i === frontIdx ? 0 : -1; // con teclado solo se enfoca la de delante
+      });
+    }
+  }
+
+  const nearest = (a) => Math.round(a / step) * step;
+
+  let last = performance.now();
+  function tick(now) {
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    if (!dragging) {
+      if (target !== null) {
+        angle += (target - angle) * Math.min(1, dt * 7);
+        if (Math.abs(target - angle) < 0.05) { angle = target; target = null; }
+      } else if (Math.abs(velocity) > 0.5) {
+        angle += velocity * dt;
+        velocity *= Math.pow(0.04, dt); // frena poco a poco
+        if (Math.abs(velocity) <= 0.5) { velocity = 0; target = nearest(angle); }
+      } else if (!paused && !reduce.matches && !lightboxOpen()) {
+        angle += speed * dt;
+      }
+    }
+    render();
+    if (inView) requestAnimationFrame(tick);
+  }
+
+  function start() {
+    last = performance.now();
+    requestAnimationFrame(tick);
+  }
+
+  function goTo(steps) {
+    velocity = 0;
+    target = nearest(target ?? angle) + steps * step;
+  }
+
+  gallery.querySelectorAll(".gallery__nav").forEach((b) =>
+    b.addEventListener("click", () => goTo(Number(b.dataset.step)))
+  );
+
+  gallery.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { goTo(1); e.preventDefault(); }
+    if (e.key === "ArrowLeft") { goTo(-1); e.preventDefault(); }
+  });
+
+  // Pausa mientras el ratón está encima (no en táctil)
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    gallery.addEventListener("pointerenter", () => (paused = true));
+    gallery.addEventListener("pointerleave", () => (paused = false));
+  }
+
+  // Arrastrar para girar
+  const stage = gallery.querySelector(".ring__stage");
+  let dragX0 = 0;
+  let startAngle = 0;
+  let moved = 0;
+  let dragLastX = 0;
+  let dragLastT = 0;
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    dragging = true;
+    moved = 0;
+    dragX0 = dragLastX = e.clientX;
+    startAngle = angle;
+    dragLastT = performance.now();
+    velocity = 0;
+    target = null;
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - dragX0;
+    moved = Math.max(moved, Math.abs(dx));
+    if (moved > 6) gallery.classList.add("is-dragging");
+    const card = ring.getBoundingClientRect().width;
+    angle = startAngle - (dx / card) * step * 1.1;
+    const now = performance.now();
+    const dtm = Math.max(now - dragLastT, 1);
+    velocity = (-(e.clientX - dragLastX) / card) * step * 1.1 * (1000 / dtm);
+    dragLastX = e.clientX;
+    dragLastT = now;
+  });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    gallery.classList.remove("is-dragging");
+    velocity = Math.max(-400, Math.min(400, velocity));
+    if (Math.abs(velocity) < 20) { velocity = 0; target = nearest(angle); }
+  };
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+
+  // Un arrastre no cuenta como clic; un clic en una foto lateral la trae al frente
+  stage.addEventListener("click", (e) => {
+    const shot = e.target.closest(".shot");
+    if (moved > 6 || (shot && !shot.classList.contains("is-front"))) {
+      e.stopPropagation();
+      e.preventDefault();
+      if (moved <= 6 && shot) {
+        const i = shots.indexOf(shot);
+        let d = Math.round(((i * step - angle) % 360 + 540) % 360 - 180) / step;
+        goTo(Math.round(d));
+      }
+    }
+  }, true);
+
+  layout();
+  render();
+  window.addEventListener("resize", () => { layout(); render(); });
 
   if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.1 }
-    );
-    shots.forEach((s) => io.observe(s));
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) gallery.classList.add("is-visible");
+      const was = inView;
+      inView = entry.isIntersecting;
+      if (inView && !was) start();
+    }, { rootMargin: "0px 0px -10% 0px" }).observe(gallery);
   } else {
-    shots.forEach((s) => s.classList.add("is-visible"));
+    gallery.classList.add("is-visible");
+    inView = true;
+    start();
   }
 
   /* ---------- Entrevistas y prensa: foto flotante que sigue al cursor ----------

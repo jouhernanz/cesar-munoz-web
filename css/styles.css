@@ -392,79 +392,103 @@ a { color: inherit; }
   color: var(--texto);
 }
 
+/* Carrusel 3D en anillo: las fotos forman un cilindro que gira (js/main.js
+   coloca cada una con --i y gira el anillo). Las de atrás se ven al revés
+   y más oscuras, como en una sala con las fotos colgadas en círculo. */
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gap);
-  row-gap: clamp(2.5rem, 6vw, 5.5rem);
-  align-items: start;
-  padding: clamp(3rem, 6vw, 5rem) var(--gutter) 0;
+  --card: clamp(9.5rem, 21vw, 19rem);  /* ancho de cada foto */
+  position: relative;
+  padding: clamp(3rem, 6vw, 5rem) 0 0;
+  overflow: hidden;
+  touch-action: pan-y;               /* deja el scroll vertical en móvil */
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.r-4x5   { --ratio: 4 / 5; }
-.r-3x4   { --ratio: 3 / 4; }
-.r-2x3   { --ratio: 2 / 3; }
-.r-1x1   { --ratio: 1 / 1; }
-.r-16x9  { --ratio: 16 / 9; }
-.r-scope { --ratio: 2.39 / 1; }
+.ring__stage {
+  height: calc(var(--card) * 1.25 + clamp(3rem, 8vw, 6rem));
+  perspective: calc(var(--card) * 6);
+  perspective-origin: 50% 40%;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+}
+.gallery.is-dragging .ring__stage { cursor: grabbing; }
 
-.shot { margin: 0; }
+.ring {
+  position: relative;
+  width: var(--card);
+  aspect-ratio: 4 / 5;
+  transform-style: preserve-3d;
+}
 
-.g-1 { grid-area: 1 / 1 / auto / span 5; }
-.g-2 { grid-area: 1 / 7 / auto / span 6; margin-top: 22%; }
-.g-3 { grid-area: 2 / 8 / auto / span 4; }
-.g-4 { grid-area: 2 / 1 / auto / span 6; margin-top: 28%; }
-.g-5 { grid-area: 3 / 2 / auto / span 4; }
-.g-6 { grid-area: 3 / 8 / auto / span 3; margin-top: 36%; }
-.g-7 { grid-area: 4 / 1 / auto / span 12; }
-.g-8 { grid-area: 5 / 1 / auto / span 5; }
-.g-9 { grid-area: 5 / 6 / auto / span 7; margin-top: 26%; }
+.shot {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--radius));
+  backface-visibility: visible;
+}
 
 .shot__open {
   display: block;
   width: 100%;
+  height: 100%;
   padding: 0;
   border: 0;
-  background: rgb(74 120 181 / 0.3);
-  cursor: zoom-in;
-  overflow: hidden;
+  background: var(--plato);
+  cursor: inherit;
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.35);
 }
+.shot.is-front .shot__open { cursor: zoom-in; }
 
 .shot__open img {
   width: 100%;
-  aspect-ratio: var(--ratio, 4 / 5);
+  height: 100%;
   object-fit: cover;
-  transition: transform 0.9s var(--ease), filter 0.6s var(--ease), opacity 0.6s;
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
-.shot figcaption {
-  margin-top: 0.6rem;
+.shot figcaption { display: none; } /* el pie de la foto de delante va en la barra */
+
+/* Barra inferior: anterior, pie de foto y siguiente */
+.gallery__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 0 var(--gutter);
+}
+
+.gallery__caption {
+  min-width: 14rem;
+  margin: 0;
+  text-align: center;
   font-size: 0.75rem;
   color: var(--nube);
-  transition: opacity 0.6s;
 }
+.gallery__count { margin-left: 0.5em; opacity: 0.6; font-variant-numeric: tabular-nums; }
 
-/* Enfoque al entrar en pantalla */
-.js .shot { opacity: 0; transition: opacity 0.9s var(--ease); }
-.js .shot .shot__open img { filter: blur(18px); transform: scale(1.08); }
-
-.js .shot.is-visible { opacity: 1; }
-.js .shot.is-visible .shot__open img {
-  filter: blur(0);
-  transform: scale(1);
-  transition: transform 1.4s var(--ease), filter 1.2s var(--ease), opacity 0.6s;
+.gallery__nav {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid rgb(243 245 249 / 0.2);
+  border-radius: 50%;
+  background: rgb(243 245 249 / 0.04);
+  color: var(--texto);
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s;
 }
+.gallery__nav svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.gallery__nav:hover { background: rgb(243 245 249 / 0.12); border-color: rgb(243 245 249 / 0.45); }
 
-/* Al pasar el ratón por una foto, las demás se desenfocan */
-@media (hover: hover) {
-  .js .gallery:has(.shot__open:hover) .shot.is-visible:not(:has(.shot__open:hover)) img {
-    filter: blur(5px) saturate(0.6);
-    opacity: 0.6;
-    transition: filter 0.6s var(--ease), opacity 0.6s, transform 0.9s var(--ease);
-  }
-  .js .gallery:has(.shot__open:hover) .shot:not(:has(.shot__open:hover)) figcaption { opacity: 0.4; }
-  .js .shot.is-visible .shot__open:hover img { transform: scale(1.03); }
-}
+/* Entrada: el anillo aparece enfocándose al llegar a la galería */
+.js .ring__stage { opacity: 0; filter: blur(14px); transition: opacity 1s var(--ease), filter 1.2s var(--ease); }
+.js .gallery.is-visible .ring__stage { opacity: 1; filter: none; }
 
 /* =========================================================
    Entrevistas y prensa: lista editorial con foto flotante
@@ -743,18 +767,6 @@ a { color: inherit; }
    ========================================================= */
 @media (max-width: 900px) {
   .intro { grid-template-columns: 1fr; }
-
-  .gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .shot { grid-row: auto; margin-top: 0; }
-  .g-1 { grid-column: 1 / span 4; }
-  .g-2 { grid-column: 1 / -1; }
-  .g-3 { grid-column: 3 / span 4; }
-  .g-4 { grid-column: 1 / -1; }
-  .g-5 { grid-column: 1 / span 3; }
-  .g-6 { grid-column: 4 / span 3; margin-top: 25%; }
-  .g-7 { grid-column: 1 / -1; }
-  .g-8 { grid-column: 2 / span 5; }
-  .g-9 { grid-column: 1 / -1; }
 }
 
 /* Móvil: nombre y menú abajo, sobre la foto */
@@ -777,8 +789,8 @@ a { color: inherit; }
 
 @media (max-width: 560px) {
   .bar__links { gap: 1rem; }
-  .gallery { row-gap: 2.25rem; }
-  .g-1, .g-3, .g-8 { grid-column: 1 / -1; }
+  .gallery { --card: 46vw; }
+  .gallery__caption { min-width: 0; flex: 1; }
   .footer { grid-template-columns: 1fr; }
   .lightbox__prev, .lightbox__next { display: none; } /* en móvil: deslizar */
   .lightbox__figure { padding-inline: 0.75rem; }
@@ -794,6 +806,5 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   .bg__media img { transform: none; }
   .front__title, .side { transform: none; }
-  .js .shot { opacity: 1; }
-  .js .shot .shot__open img { filter: none; transform: none; }
+  .js .ring__stage { opacity: 1; filter: none; }
 }

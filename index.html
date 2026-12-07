@@ -97,10 +97,12 @@
     <!--
       Galería. Para cambiar una foto, sustituye el archivo en assets/img/
       con el mismo nombre, o cambia src, alt y figcaption.
-      Proporción del hueco: clases r-4x5, r-3x4, r-2x3, r-1x1, r-16x9, r-scope (2.39:1).
-      Posición en la cuadrícula: clases g-1 … g-9.
+      Las fotos forman un carrusel 3D en anillo que gira solo; todas se
+      recortan al mismo formato vertical 4:5 (el lightbox las enseña enteras).
+      Funciona con cualquier número de fotos: añade o quita bloques <figure>.
     -->
-    <section class="gallery" aria-label="Fotos">
+    <section class="gallery" aria-label="Fotos" aria-roledescription="carrusel">
+      <div class="ring__stage"><div class="ring">
 
       <figure class="shot g-1 r-4x5">
         <button class="shot__open" type="button" aria-label="Ampliar: retrato">
@@ -165,6 +167,16 @@
         <figcaption>Grabación en exterior</figcaption>
       </figure>
 
+      </div></div>
+      <div class="gallery__bar">
+        <button class="gallery__nav" type="button" data-step="-1" aria-label="Foto anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <p class="gallery__caption" aria-live="polite"><span class="gallery__text"></span> <span class="gallery__count"></span></p>
+        <button class="gallery__nav" type="button" data-step="1" aria-label="Foto siguiente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
     </section>
 
     <!--
