@@ -216,7 +216,7 @@ a { color: inherit; }
 .hero__text {
   position: absolute;
   top: 50%;
-  left: 71%; /* separado de la foto */
+  left: 54%;
   z-index: 3;
   width: max-content;
   transform: translate(-50%, -50%);
@@ -227,16 +227,16 @@ a { color: inherit; }
    Bodoni, el nombre manuscrito y fino montado encima, a la derecha, y el
    subtítulo diminuto arriba a la izquierda */
 .hero__lockup {
-  --ns: clamp(5.25rem, 10.2vw, 11rem); /* tamaño del apellido */
+  --ns: clamp(4.5rem, 8.6vw, 9rem); /* tamaño del apellido */
   position: relative;
   margin-bottom: 1.6rem;
   /* lo que "César" sobresale por la derecha cuenta para centrar el conjunto */
-  padding-right: calc(var(--ns) * 1.2);
+  padding-right: calc(var(--ns) * 0.78);
 }
 
 .hero__name {
   margin: 0;
-  padding-top: calc(var(--ns) * 1.3); /* hueco para el nombre manuscrito */
+  padding-top: calc(var(--ns) * 0.9); /* hueco para el nombre manuscrito */
   font-family: var(--display);
   font-size: var(--ns);
   font-weight: 700;
@@ -250,10 +250,10 @@ a { color: inherit; }
 
 .hero__first {
   position: absolute;
-  top: calc(var(--ns) * -0.34);
-  left: calc(var(--ns) * 0.7);
+  top: calc(var(--ns) * -0.3);
+  left: calc(var(--ns) * 1.05);
   font-family: var(--script);
-  font-size: 2.535em; /* 1,95 × 1,3: un 30 % más grande */
+  font-size: 1.95em; /* 50 % más grande que antes */
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0;
@@ -768,7 +768,7 @@ main,
     top: 3rem; /* la cabeza no toca el menú */
     bottom: auto;
     width: 100%;
-    height: 50svh;
+    height: 56svh;
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 55%, transparent 98%);
     mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 55%, transparent 98%);
   }
@@ -779,7 +779,7 @@ main,
     bottom: clamp(4.5rem, 12svh, 6.5rem);
     transform: translateX(-50%);
   }
-  .hero__lockup { --ns: clamp(3.5rem, 21vw, 5.5rem); margin-bottom: 1.2rem; }
+  .hero__lockup { --ns: clamp(4rem, 22vw, 6rem); margin-bottom: 1.2rem; }
   .role { font-size: 0.5rem; }
 }
 
