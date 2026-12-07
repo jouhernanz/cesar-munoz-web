@@ -5,6 +5,13 @@
   /* ---------- Fondo fijo: cuanto más se baja, más se difumina hasta un color liso ---------- */
   const root = document.documentElement;
   const front = document.querySelector(".front");
+
+  /* El borde de foco solo con teclado: al tocar o hacer clic (p. ej. abrir y
+     cerrar una foto en el móvil) no aparece alrededor de los botones */
+  addEventListener("pointerdown", () => root.classList.add("con-puntero"), true);
+  addEventListener("keydown", (e) => {
+    if (e.key === "Tab" || e.key.startsWith("Arrow")) root.classList.remove("con-puntero");
+  }, true);
   const bar = document.querySelector(".bar");
   let ticking = false;
   const clamp01 = (n) => Math.min(Math.max(n, 0), 1);
