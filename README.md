@@ -46,8 +46,9 @@ el anillo se recalcula solo para cualquier número de fotos.
   casi en el centro (en móvil, la foto arriba y el nombre debajo, centrado).
   La foto está fija: al bajar se queda detrás de toda la página, difuminada
   y más oscura, como fondo.
-- Tipografías: el nombre como un logotipo de revista: "Muñoz" en Bodoni Moda
-  y "César" manuscrito y fino (Mrs Saint Delafield) montado encima. Special
+- Tipografías: el nombre como un logotipo de revista: CÉSAR en mayúsculas
+  altas y estrechas (Noto Serif Display) y "Muñoz" manuscrito con rúbricas
+  (Monsieur La Doulaise) cruzándolo por abajo. Special
   Elite, de máquina de escribir antigua, para todo lo demás.
 - Paleta negra (`:root` en `css/styles.css`): negro, grafito, blanco cálido,
   gris cálido, bronce para los enlaces al pasar el ratón y rojo para el punto

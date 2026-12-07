@@ -2,7 +2,7 @@
    César Muñoz: tokens
    Paleta negra, como el fondo y el traje de su foto de portada:
    negro, grafito, blanco cálido y bronce (su pelo y su barba).
-   Bodoni Moda (apellido) y Mrs Saint Delafield (nombre, manuscrita); Special Elite (máquina de escribir) para todo lo demás.
+   Noto Serif Display estrecha (CÉSAR) y Monsieur La Doulaise (Muñoz, manuscrita); Special Elite (máquina de escribir) para todo lo demás.
    ========================================================= */
 :root {
   --plato: #080808;     /* negro: color de base */
@@ -13,8 +13,8 @@
   --nube: #9b9893;      /* gris cálido: texto secundario */
   --linea: rgb(242 239 233 / 0.14);
 
-  --display: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
-  --script: "Mrs Saint Delafield", "Snell Roundhand", cursive;
+  --display: "Noto Serif Display", Didot, "Bodoni 72", Georgia, serif;
+  --script: "Monsieur La Doulaise", "Snell Roundhand", cursive;
   --sans: "Special Elite", "Courier New", Courier, monospace;
 
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
@@ -223,40 +223,42 @@ a { color: inherit; }
   opacity: calc(1 - var(--p) * 1.4);
 }
 
-/* Nombre como un logotipo de revista minimalista: el apellido grande en
-   Bodoni, el nombre manuscrito y fino montado encima, a la derecha, y el
-   subtítulo diminuto arriba a la izquierda */
+/* Nombre como un logotipo: CÉSAR en mayúsculas altas y estrechas (estilo
+   Didot) y "Muñoz" manuscrito con rúbricas cruzando la parte de abajo */
 .hero__lockup {
-  --ns: clamp(4.5rem, 8.6vw, 9rem); /* tamaño del apellido */
+  --ns: clamp(6rem, 11.5vw, 12.5rem); /* alto de las mayúsculas de CÉSAR */
   position: relative;
-  margin-bottom: 1.6rem;
-  /* lo que "César" sobresale por la derecha cuenta para centrar el conjunto */
-  padding-right: calc(var(--ns) * 0.78);
+  margin-bottom: 1.2rem;
+  /* lo que "Muñoz" sobresale por la derecha y por abajo cuenta para centrar */
+  padding-right: calc(var(--ns) * 0.45);
+  padding-bottom: calc(var(--ns) * 0.32);
 }
 
 .hero__name {
   margin: 0;
-  padding-top: calc(var(--ns) * 0.9); /* hueco para el nombre manuscrito */
-  font-family: var(--display);
   font-size: var(--ns);
-  font-weight: 700;
-  font-optical-sizing: auto;
-  line-height: 0.82;
-  letter-spacing: -0.025em;
+  font-weight: 400;
+  line-height: 1;
   color: var(--texto);
 }
 
-.hero__last { display: block; white-space: nowrap; }
-
 .hero__first {
+  display: block;
+  font-family: var(--display);
+  font-stretch: 62.5%; /* la versión estrecha */
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero__last {
   position: absolute;
-  top: calc(var(--ns) * -0.3);
-  left: calc(var(--ns) * 1.05);
+  left: calc(var(--ns) * 0.42);
+  top: calc(var(--ns) * 0.5);
   font-family: var(--script);
-  font-size: 1.95em; /* 50 % más grande que antes */
-  font-weight: 400;
+  font-size: 0.74em;
   line-height: 1;
-  letter-spacing: 0;
   white-space: nowrap;
 }
 
@@ -779,7 +781,7 @@ main,
     bottom: clamp(4.5rem, 12svh, 6.5rem);
     transform: translateX(-50%);
   }
-  .hero__lockup { --ns: clamp(4rem, 22vw, 6rem); margin-bottom: 1.2rem; }
+  .hero__lockup { --ns: clamp(4.5rem, 27vw, 7.5rem); }
   .role { font-size: 0.5rem; }
 }
 
