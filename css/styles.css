@@ -229,11 +229,12 @@ a { color: inherit; }
 }
 
 /* Nombre encima del apellido, como en una portada de revista: el nombre en
-   cursiva y algo a la derecha, el apellido en redonda y algo a la izquierda */
+   cursiva a la izquierda; el apellido en redonda, algo más grande y
+   desplazado a la derecha */
 .hero__first,
 .hero__last { display: block; white-space: nowrap; }
-.hero__first { font-style: italic; padding-left: 0.62em; }
-.hero__last { margin-left: -0.06em; }
+.hero__first { font-style: italic; margin-left: -0.04em; }
+.hero__last { font-size: 1.16em; padding-left: 0.42em; }
 
 .js .hero__name { animation: name-in 1.4s var(--ease) 0.3s backwards; }
 @keyframes name-in { from { opacity: 0; translate: 0 0.3em; } }
