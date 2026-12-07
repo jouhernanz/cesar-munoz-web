@@ -2,7 +2,7 @@
    César Muñoz: tokens
    Paleta negra, como el fondo y el traje de su foto de portada:
    negro, grafito, blanco cálido y bronce (su pelo y su barba).
-   Playfair fina (cursiva y redonda, de revista) para el nombre; Special Elite (máquina de escribir) para todo lo demás.
+   Bodoni Moda (apellido) y Mrs Saint Delafield (nombre, manuscrita); Special Elite (máquina de escribir) para todo lo demás.
    ========================================================= */
 :root {
   --plato: #080808;     /* negro: color de base */
@@ -13,7 +13,8 @@
   --nube: #9b9893;      /* gris cálido: texto secundario */
   --linea: rgb(242 239 233 / 0.14);
 
-  --display: "Playfair", "Playfair Display", "Didot", "Bodoni 72", Georgia, serif;
+  --display: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
+  --script: "Mrs Saint Delafield", "Snell Roundhand", cursive;
   --sans: "Special Elite", "Courier New", Courier, monospace;
 
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
@@ -218,24 +219,40 @@ a { color: inherit; }
   opacity: calc(1 - var(--p) * 1.4);
 }
 
+/* Nombre como un logotipo de revista minimalista: el apellido grande en
+   Bodoni, el nombre manuscrito y fino montado encima, a la derecha, y el
+   subtítulo diminuto arriba a la izquierda */
+.hero__lockup {
+  --ns: clamp(4.5rem, 8.6vw, 9rem); /* tamaño del apellido */
+  position: relative;
+  margin-bottom: 1.6rem;
+}
+
 .hero__name {
-  margin: 0 0 1.1rem;
+  margin: 0;
+  padding-top: calc(var(--ns) * 0.66); /* hueco para el nombre manuscrito */
   font-family: var(--display);
-  font-size: clamp(3.75rem, 7.4vw, 8rem);
-  font-weight: 300; /* trazo fino */
-  font-optical-sizing: auto; /* a tamaño grande, perfiles aún más finos */
-  line-height: 0.92;
-  letter-spacing: -0.02em;
+  font-size: var(--ns);
+  font-weight: 700;
+  font-optical-sizing: auto;
+  line-height: 0.82;
+  letter-spacing: -0.025em;
   color: var(--texto);
 }
 
-/* Nombre encima del apellido, como en una portada de revista: el nombre en
-   cursiva a la izquierda; el apellido en redonda, algo más grande y
-   desplazado a la derecha */
-.hero__first,
 .hero__last { display: block; white-space: nowrap; }
-.hero__first { font-style: italic; margin-left: -0.04em; }
-.hero__last { font-size: 1.16em; padding-left: 0.42em; }
+
+.hero__first {
+  position: absolute;
+  top: -0.12em;
+  left: 1.62em;
+  font-family: var(--script);
+  font-size: 1.3em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
 
 .js .hero__name { animation: name-in 1.4s var(--ease) 0.3s backwards; }
 @keyframes name-in { from { opacity: 0; translate: 0 0.3em; } }
@@ -260,13 +277,16 @@ a { color: inherit; }
 .onair .live__dot { width: 0.55em; height: 0.55em; }
 
 .role {
-  margin: 0 0 1.6rem;
-  max-width: 30ch;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--nube);
+  position: absolute;
+  left: 0.15em;
+  bottom: calc(100% - var(--ns) * 0.56);
+  margin: 0;
+  font-size: 0.5625rem;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto);
 }
-
 .js .onair,
 .js .role,
 .js .pill { opacity: 0; animation: fade 0.8s ease 0.9s forwards; }
@@ -745,8 +765,7 @@ a { color: inherit; }
     width: auto;
     transform: none;
   }
-  .hero__name { font-size: clamp(3.5rem, 19vw, 5.25rem); margin-bottom: 0.8rem; }
-  .role { margin-bottom: 1.2rem; }
+  .hero__lockup { --ns: clamp(4rem, 23vw, 6rem); margin-bottom: 1.2rem; }
 }
 
 @media (max-width: 400px) {

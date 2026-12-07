@@ -45,9 +45,9 @@ el anillo se recalcula solo para cualquier número de fotos.
 - Portada: la foto de César a la izquierda, fundida con el negro, y su nombre
   en el espacio oscuro de la derecha (en móvil, la foto arriba y el nombre
   debajo). Al bajar, todo se difumina.
-- Tipografías: Playfair fina (peso 300) para el nombre (César en cursiva, encima;
-  Muñoz en redonda, debajo) y Special Elite, de máquina
-  de escribir antigua, para todo lo demás.
+- Tipografías: el nombre como un logotipo de revista: "Muñoz" en Bodoni Moda
+  y "César" manuscrito y fino (Mrs Saint Delafield) montado encima. Special
+  Elite, de máquina de escribir antigua, para todo lo demás.
 - Paleta negra (`:root` en `css/styles.css`): negro, grafito, blanco cálido,
   gris cálido, bronce para los enlaces al pasar el ratón y rojo para el punto
   "en directo".
