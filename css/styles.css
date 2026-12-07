@@ -625,6 +625,7 @@ main,
   transition: opacity 0.2s ease, transform 0.25s var(--ease), filter 0.3s var(--ease);
 }
 
+.press__preview.is-wide .press__frame { width: 24rem; height: 13.5rem; }
 .press__preview.is-visible .press__frame {
   opacity: 1;
   transform: scale(1);

@@ -258,6 +258,9 @@
       if (thumb && previewImg.getAttribute("src") !== thumb.getAttribute("src")) {
         previewImg.src = thumb.getAttribute("src");
       }
+      // las miniaturas de vídeo horizontales se enseñan apaisadas, sin recortar
+      const wide = thumb && Number(thumb.getAttribute("width")) > Number(thumb.getAttribute("height"));
+      preview.classList.toggle("is-wide", !!wide);
       preview.classList.add("is-visible");
       visible = true;
     }

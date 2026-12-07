@@ -32,8 +32,10 @@ assets/img/       imágenes de prueba para sustituir
 
 4. **Entrevistas y prensa** (sección `#prensa`, al final de la galería): cada
    entrevista es un `<li>` en `index.html`. Cambia el `href` por el enlace real
-   (y añade `target="_blank" rel="noopener"`), el título, el medio, el año y la
-   foto `assets/img/prensa-XX.jpg`. En ordenador la foto sigue al cursor; en
+   (y añade `target="_blank" rel="noopener"`), el título, el año de publicación
+   y la foto. Para un vídeo de YouTube la foto es su miniatura:
+   `https://i.ytimg.com/vi/ID/maxresdefault.jpg` (width 1280, height 720), o
+   `oar2.jpg` para un Short vertical (1080 × 1920). En ordenador la foto sigue al cursor; en
    móvil aparece debajo de cada enlace. Es una versión sin dependencias del
    componente EditorialHoverList (no hace falta React ni framer-motion).
 
