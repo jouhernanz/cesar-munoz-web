@@ -43,8 +43,9 @@ el anillo se recalcula solo para cualquier número de fotos.
 ## Efectos
 
 - Portada: la foto de César a la izquierda, fundida con el negro, y su nombre
-  en el espacio oscuro de la derecha (en móvil, la foto arriba y el nombre
-  debajo). Al bajar, todo se difumina.
+  casi en el centro (en móvil, la foto arriba y el nombre debajo, centrado).
+  La foto está fija: al bajar se queda detrás de toda la página, difuminada
+  y más oscura, como fondo.
 - Tipografías: el nombre como un logotipo de revista: "Muñoz" en Bodoni Moda
   y "César" manuscrito y fino (Mrs Saint Delafield) montado encima. Special
   Elite, de máquina de escribir antigua, para todo lo demás.

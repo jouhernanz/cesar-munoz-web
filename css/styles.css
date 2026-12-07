@@ -179,14 +179,17 @@ a { color: inherit; }
 
 /* Foto de César a la izquierda: sin recorte, se funde con el negro
    por arriba y por la derecha */
+/* Fija: al bajar se queda detrás de la página, difuminada y más oscura,
+   como fondo. El resto de la página va por encima (main y footer, z-index 1) */
 .hero__photo {
-  position: absolute;
+  position: fixed;
   left: 0;
   bottom: 0;
-  z-index: 1;
-  width: min(62vw, 140svh);
-  height: 90svh;
-  filter: blur(calc(var(--p) * 14px));
+  z-index: 0;
+  width: min(50vw, 112svh);
+  height: 78svh;
+  filter: blur(calc(var(--p) * 18px));
+  opacity: calc(1 - var(--p) * 0.62);
   -webkit-mask-image:
     linear-gradient(to right, #000 52%, transparent 97%),
     linear-gradient(to bottom, transparent, #000 22%);
@@ -209,13 +212,14 @@ a { color: inherit; }
 @keyframes focus-in { from { opacity: 0; filter: blur(24px); } }
 
 /* Nombre, texto y botón en el espacio negro de la derecha */
+/* Nombre, etiqueta y botón, casi en el centro de la pantalla */
 .hero__text {
   position: absolute;
   top: 50%;
-  right: var(--gutter);
+  left: 54%;
   z-index: 3;
-  width: min(38vw, 32rem);
-  transform: translateY(-50%);
+  width: max-content;
+  transform: translate(-50%, -50%);
   opacity: calc(1 - var(--p) * 1.4);
 }
 
@@ -226,6 +230,8 @@ a { color: inherit; }
   --ns: clamp(4.5rem, 8.6vw, 9rem); /* tamaño del apellido */
   position: relative;
   margin-bottom: 1.6rem;
+  /* lo que "César" sobresale por la derecha cuenta para centrar el conjunto */
+  padding-right: calc(var(--ns) * 0.78);
 }
 
 .hero__name {
@@ -340,6 +346,9 @@ a { color: inherit; }
 /* =========================================================
    Galería (sobre el fondo ya difuminado)
    ========================================================= */
+main,
+.footer { position: relative; z-index: 1; }
+
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -752,20 +761,18 @@ a { color: inherit; }
     top: 3rem; /* la cabeza no toca el menú */
     bottom: auto;
     width: 100%;
-    height: 70svh;
+    height: 56svh;
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 55%, transparent 98%);
     mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 55%, transparent 98%);
   }
   .hero__photo img { object-position: 50% 20%; }
   .hero__text {
     top: auto;
-    left: var(--gutter);
-    right: var(--gutter);
-    bottom: clamp(2rem, 6svh, 3.5rem);
-    width: auto;
-    transform: none;
+    left: 50%;
+    bottom: clamp(4.5rem, 12svh, 6.5rem);
+    transform: translateX(-50%);
   }
-  .hero__lockup { --ns: clamp(4rem, 23vw, 6rem); margin-bottom: 1.2rem; }
+  .hero__lockup { --ns: clamp(4rem, 22vw, 6rem); margin-bottom: 1.2rem; padding-right: calc(var(--ns) * 0.9); }
   /* el nombre manuscrito no pisa la etiqueta */
   .hero__first { left: calc(var(--ns) * 1.15); }
   .role { bottom: calc(100% - var(--ns) * 0.18); font-size: 0.5rem; }
@@ -794,6 +801,6 @@ a { color: inherit; }
     transition-duration: 0.01ms !important;
   }
   html { scroll-behavior: auto; }
-  .hero__photo { filter: none; }
+  .hero__photo { position: absolute; filter: none; opacity: 1; }
   .js .ring__stage { opacity: 1; filter: none; }
 }
