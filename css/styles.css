@@ -230,7 +230,7 @@ a { color: inherit; }
 
 .hero__name {
   margin: 0;
-  padding-top: calc(var(--ns) * 0.66); /* hueco para el nombre manuscrito */
+  padding-top: calc(var(--ns) * 0.9); /* hueco para el nombre manuscrito */
   font-family: var(--display);
   font-size: var(--ns);
   font-weight: 700;
@@ -244,10 +244,10 @@ a { color: inherit; }
 
 .hero__first {
   position: absolute;
-  top: -0.12em;
-  left: 1.62em;
+  top: calc(var(--ns) * -0.3);
+  left: calc(var(--ns) * 1.05);
   font-family: var(--script);
-  font-size: 1.3em;
+  font-size: 1.95em; /* 50 % más grande que antes */
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0;
@@ -766,6 +766,9 @@ a { color: inherit; }
     transform: none;
   }
   .hero__lockup { --ns: clamp(4rem, 23vw, 6rem); margin-bottom: 1.2rem; }
+  /* el nombre manuscrito no pisa la etiqueta */
+  .hero__first { left: calc(var(--ns) * 1.15); }
+  .role { bottom: calc(100% - var(--ns) * 0.18); font-size: 0.5rem; }
 }
 
 @media (max-width: 400px) {
