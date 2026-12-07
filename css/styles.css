@@ -734,17 +734,12 @@ a { color: inherit; }
   .intro { grid-template-columns: 1fr; }
 }
 
-/* Móvil: el nombre en dos líneas, detrás de la cabeza */
+/* Móvil: foto grande y el nombre en una sola línea, más estirado en alto */
 @media (max-width: 760px) {
   .top__links { gap: 0.9rem; }
-  .hero__layer { height: 68%; bottom: 9%; }
-  .hero__name {
-    flex-direction: column;
-    gap: 0.42em;
-    padding-bottom: 38svh;
-    font-size: 33vw;
-  }
-  .hero__word { transform: scaleY(1.6); }
+  .hero__layer { height: 82%; bottom: 0; }
+  .hero__name { padding-bottom: 58svh; font-size: min(16.4vw, 7.6svh); }
+  .hero__word { transform: scaleY(3.4); }
 }
 
 @media (max-width: 400px) {
