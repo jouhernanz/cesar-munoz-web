@@ -114,8 +114,8 @@ a { color: inherit; }
 }
 
 /* Mismo estilo diminuto que el menú de la portada */
-.bar { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
-.bar .bar__name { font-family: var(--display); font-size: 1.5rem; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1; }
+.bar { font-size: 0.5625rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.bar .bar__name { font-family: var(--sans); font-size: inherit; font-weight: 400; letter-spacing: inherit; }
 .bar .link, .bar .btn { font-size: inherit; }
 
 .bar__links {
@@ -149,9 +149,9 @@ a { color: inherit; }
   justify-content: space-between;
   gap: 1rem;
   padding: 1.1rem var(--gutter);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-size: 0.5625rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -165,12 +165,11 @@ a { color: inherit; }
 
 .top .top__logo {
   opacity: 1;
-  font-family: var(--display);
-  font-size: 1.5rem;
+  /* mismo tipo de máquina de escribir y mismo tamaño que el menú */
+  font-family: var(--sans);
+  font-size: inherit;
   font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1;
-  text-transform: none;
+  letter-spacing: inherit;
 }
 
 .top__links { display: flex; gap: clamp(1rem, 3vw, 2.75rem); }
@@ -743,8 +742,7 @@ a { color: inherit; }
 }
 
 @media (max-width: 400px) {
-  .top { font-size: 0.6875rem; letter-spacing: 0.04em; }
-  .top .top__logo { font-size: 1.3rem; }
+  .top { font-size: 0.5rem; letter-spacing: 0.06em; }
   .top__links { gap: 0.7rem; }
 }
 
