@@ -229,18 +229,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero__text {
   position: absolute;
   top: 50%;
-  left: 34%;
+  left: 32%;
   z-index: 3;
   width: max-content;
   transform: translate(-50%, -50%);
   opacity: calc(1 - var(--p) * 1.4);
 }
 
-/* Nombre como un logotipo (hecho en Canva): CÉSAR en mayúsculas altas y
-   estrechas con los remates abiertos y, debajo, "Muñoz" con la misma letra.
-   La imagen es un PNG con fondo transparente */
+/* Nombre como un logotipo: CESAR (con remates en espiral y el trazo que une
+   la S con la A) sobre MUÑOZ, en serif de alto contraste. PNG con fondo
+   transparente en el blanco del texto. Llena el hueco libre de la izquierda */
 .hero__lockup {
-  --ns: clamp(7.2rem, 13.8vw, 15rem); /* escala del logo */
   margin-bottom: 1.2rem;
 }
 
@@ -248,7 +247,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .hero__logo {
   display: block;
-  width: calc(var(--ns) * 2.6);
+  width: min(50vw, 96svh); /* ancho del hueco, sin pasarse de alto */
   height: auto;
 }
 
@@ -845,7 +844,7 @@ main,
     bottom: clamp(4.5rem, 12svh, 6.5rem);
     transform: translateX(-50%);
   }
-  .hero__lockup { --ns: clamp(5.4rem, 31vw, 8.5rem); }
+  .hero__logo { width: 86vw; }
   .role { font-size: 0.5rem; }
 }
 

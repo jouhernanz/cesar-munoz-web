@@ -51,9 +51,11 @@ el anillo se recalcula solo para cualquier número de fotos.
   (en móvil, la foto arriba y el nombre debajo, centrado).
   La foto está fija: al bajar se queda detrás de toda la página, difuminada
   y más oscura, como fondo.
-- Tipografías: el nombre es un logotipo hecho en Canva con la letra
-  Philosopher Bold estrechada: CÉSAR en mayúsculas altas y, debajo, "Muñoz".
-  Está en `assets/img/logo-cesar-munoz.png` (y `@2x`), con fondo transparente.
+- Tipografías: el nombre es un logotipo en imagen: CESAR (con remates en
+  espiral y un trazo que une la S con la A) sobre MUÑOZ, en serif de alto
+  contraste. Se recortó del fondo verde de la imagen original y se pasó al
+  blanco del texto. Está en `assets/img/logo-cesar-munoz.png` (y `@2x`), con
+  fondo transparente, y llena el hueco libre de la izquierda de la portada.
   Special Elite, de máquina de escribir antigua, para todo lo demás.
 - Paleta 60-30-10 (`:root` en `css/styles.css`), sacada de la foto de portada:
   60 % grafito (el fondo del estudio, `#1b1c1e`), 30 % verde salvia (su traje:
