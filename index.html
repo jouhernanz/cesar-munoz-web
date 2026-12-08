@@ -10,7 +10,7 @@
   <meta property="og:image" content="assets/img/portada-ancha.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wdth,wght@62.5,400&family=Monsieur+La+Doulaise&family=Special+Elite&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wdth,wght@62.5,400&family=Special+Elite&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script>
     // Prepara las animaciones; si main.js no llega a cargar, la página se muestra igualmente.
@@ -56,19 +56,10 @@
       <div class="hero__lockup">
         <h1 class="hero__name">
             <span class="visually-hidden">César Muñoz</span>
-            <!-- "Muñoz" recorta un hueco en CÉSAR por donde lo cruza, así se ve el
-                 fondo de verdad entre las dos letras (un borde de color no casa con
-                 el degradado y la foto que hay detrás) -->
-            <svg class="hero__logo" viewBox="0 0 294.4 124" aria-hidden="true" focusable="false">
-              <defs>
-                <mask id="hueco-munoz" maskUnits="userSpaceOnUse" x="-100" y="-100" width="600" height="400">
-                  <rect x="-100" y="-100" width="600" height="400" fill="#fff"/>
-                  <text class="hero__last hero__last--hueco" x="42" y="106.8">Muñoz</text>
-                </mask>
-              </defs>
-              <text class="hero__first" x="0" y="84.8" mask="url(#hueco-munoz)">César</text>
-              <text class="hero__last" x="42" y="106.8">Muñoz</text>
-            </svg>
+            <img class="hero__logo" src="assets/img/logo-cesar-munoz.png"
+                 srcset="assets/img/logo-cesar-munoz.png 1056w, assets/img/logo-cesar-munoz@2x.png 2112w"
+                 sizes="(max-width: 700px) 80vw, 36rem"
+                 width="1056" height="903" alt="" decoding="async">
           </h1>
       </div>
       <a class="pill" href="#galeria">Ver galería <span class="pill__arrow" aria-hidden="true"></span></a>
