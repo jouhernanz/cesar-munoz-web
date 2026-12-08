@@ -56,7 +56,9 @@ el anillo se recalcula solo para cualquier número de fotos.
   contraste. Se recortó del fondo verde de la imagen original y se pasó al
   blanco del texto. Está en `assets/img/logo-cesar-munoz.png` (y `@2x`), con
   fondo transparente, y llena el hueco libre de la izquierda de la portada.
-  Special Elite, de máquina de escribir antigua, para todo lo demás.
+  Archivo Expanded (ancha, de palo seco, en mayúsculas) para el menú y los
+  botones; Special Elite, de máquina de escribir antigua, para los textos.
+  "Ver galería" va sin borde: solo las palabras y la flecha.
 - Paleta 60-30-10 (`:root` en `css/styles.css`), sacada de la foto de portada:
   60 % grafito (el fondo del estudio, `#1b1c1e`), 30 % verde salvia (su traje:
   barra, pie, botones de la galería y texto secundario) y 10 % azafrán
