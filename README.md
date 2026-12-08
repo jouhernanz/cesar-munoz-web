@@ -20,7 +20,7 @@ assets/img/       imágenes de prueba para sustituir
      (unos 2/3 de alto), y se funde con el fondo por todos los lados; el nombre va en el hueco libre de la izquierda.
      (`portada-ancha.jpg` y `portada-movil.jpg` son las portadas antiguas,
      ya sin usar.)
-   - `galeria-01.jpg` … `galeria-10.jpg`: galería. En el carrusel todas se
+   - `galeria-01.jpg` … `galeria-20.jpg`: galería (20 fotos). En el carrusel todas se
      recortan a vertical 4:5 (centradas); en el lightbox se ven enteras.
    Tamaño recomendado: lado largo de 1600 a 2400 px, JPG calidad 75–80.
 2. **Textos** en `index.html`:
