@@ -40,6 +40,10 @@ assets/img/       imágenes de prueba para sustituir
    `oar2.jpg` para un Short vertical (1080 × 1920). En ordenador la foto sigue al cursor; en
    móvil aparece debajo de cada enlace. Es una versión sin dependencias del
    componente EditorialHoverList (no hace falta React ni framer-motion).
+   **Vídeos propios** (como VIDEOBOOK 2024): el archivo va en `assets/video/` y
+   el enlace lleva `data-video` y `data-poster` (la miniatura); se abre en un
+   reproductor dentro de la página. Sube vídeos en MP4 (H.264), mejor de menos
+   de 50 MB.
 
 Para añadir o quitar fotos, copia o borra un bloque `<figure class="shot …">`:
 el anillo se recalcula solo para cualquier número de fotos.

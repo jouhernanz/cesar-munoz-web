@@ -299,6 +299,33 @@
     window.addEventListener("scroll", () => { if (visible && !press.matches(":hover")) hide(); }, { passive: true });
   }
 
+  /* ---------- Reproductor de vídeo (videobook) ---------- */
+  const vbox = document.querySelector(".videobox");
+  if (vbox && typeof vbox.showModal === "function") {
+    const video = vbox.querySelector("video");
+    let vOpener = null;
+    document.querySelectorAll("a[data-video]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        vOpener = link;
+        video.poster = link.dataset.poster || "";
+        video.src = link.getAttribute("href");
+        vbox.showModal();
+        document.body.style.overflow = "hidden";
+        video.play().catch(() => {}); // si el navegador no deja empezar solo, queda el botón de play
+      });
+    });
+    vbox.querySelector(".videobox__close").addEventListener("click", () => vbox.close());
+    vbox.addEventListener("click", (e) => { if (e.target === vbox) vbox.close(); }); // clic fuera
+    vbox.addEventListener("close", () => {
+      video.pause();
+      video.removeAttribute("src"); // deja de descargar
+      video.load();
+      document.body.style.overflow = "";
+      if (vOpener) vOpener.focus();
+    });
+  }
+
   /* ---------- Lightbox ---------- */
   const box = document.querySelector(".lightbox");
   if (!box || typeof box.showModal !== "function") return; // sin <dialog>: la página sigue siendo usable

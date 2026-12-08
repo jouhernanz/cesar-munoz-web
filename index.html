@@ -217,13 +217,15 @@
           </a>
         </li>
         <li>
-          <a class="press__item" href="https://youtu.be/rBKREvFOHkE" target="_blank" rel="noopener">
-            <span class="press__title">César Muñoz en Fórmula TV</span>
+          <!-- Vídeo propio: data-video hace que se abra en el reproductor de la
+               página (sin JavaScript, el enlace abre el vídeo directamente) -->
+          <a class="press__item" href="assets/video/videobook-2024.mp4" data-video data-poster="assets/img/videobook-2024.jpg">
+            <span class="press__title">VIDEOBOOK 2024</span>
             <span class="press__meta">
-              <span class="press__year">2023</span>
-              <svg class="press__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              <span class="press__year">2024</span>
+              <svg class="press__icon press__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
             </span>
-            <img class="press__thumb" src="https://i.ytimg.com/vi/rBKREvFOHkE/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+            <img class="press__thumb" src="assets/img/videobook-2024.jpg" alt="" loading="lazy" width="848" height="480">
           </a>
         </li>
         <li>
@@ -265,6 +267,12 @@
     <button class="lightbox__btn lightbox__close" type="button">Cerrar</button>
     <button class="lightbox__btn lightbox__prev" type="button" aria-label="Imagen anterior"></button>
     <button class="lightbox__btn lightbox__next" type="button" aria-label="Imagen siguiente"></button>
+  </dialog>
+
+  <!-- Reproductor de vídeo (videobook): se abre al pulsar un enlace con data-video -->
+  <dialog class="videobox" aria-label="Vídeo">
+    <video class="videobox__video" controls playsinline preload="none"></video>
+    <button class="lightbox__btn videobox__close" type="button">Cerrar</button>
   </dialog>
 
   <script src="js/main.js" defer></script>

@@ -749,6 +749,56 @@ main,
   color: var(--nube);
 }
 
+/* Icono de play para los vídeos propios (relleno, no una flecha) */
+.press__icon--play path { fill: currentColor; stroke: none; }
+.press__item:hover .press__icon--play,
+.press__item:focus-visible .press__icon--play { transform: scale(1.15); }
+
+/* =========================================================
+   Reproductor de vídeo: mismo fondo difuminado que el lightbox
+   ========================================================= */
+.videobox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.videobox::backdrop {
+  background: rgb(27 28 30 / 0.85);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+
+.videobox[open] {
+  display: grid;
+  place-items: center;
+  padding: 3.5rem clamp(0.75rem, 5vw, 5rem) clamp(1rem, 4vh, 3rem);
+  animation: fade 0.35s ease forwards;
+}
+
+.videobox__video {
+  width: 100%;
+  max-width: min(100%, calc((100dvh - 7rem) * 16 / 9));
+  max-height: calc(100dvh - 7rem);
+  border-radius: clamp(0.5rem, 1vw, 0.9rem);
+  background: #000;
+  box-shadow: 0 30px 70px rgb(0 0 0 / 0.45);
+}
+
+.videobox__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 1.1rem var(--gutter);
+}
+.videobox__close:hover { color: var(--foco); }
+
 /* =========================================================
    Lightbox: la página queda difuminada detrás
    ========================================================= */
