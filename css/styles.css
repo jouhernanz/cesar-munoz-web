@@ -197,20 +197,20 @@ button, a { -webkit-tap-highlight-color: transparent; }
    como fondo. El resto de la página va por encima (main y footer, z-index 1) */
 .hero__photo {
   position: fixed;
-  right: 0;
-  top: 0;
+  right: 2vw;
+  bottom: 0;
   z-index: 0;
-  width: 46vw;   /* el 30 % de la derecha nítido y el resto se funde */
-  height: 100svh;
+  width: 36vw;   /* más pequeña: unos 2/3 nítidos a la derecha y el resto se funde */
+  height: 82svh;
   filter: blur(calc(var(--p) * 18px));
   opacity: calc(1 - var(--p) * 0.62);
   -webkit-mask-image:
-    linear-gradient(to left, #000 52%, rgb(0 0 0 / 0.55) 74%, rgb(0 0 0 / 0.18) 88%, transparent),
-    linear-gradient(to top, transparent, #000 18%);
+    linear-gradient(to right, transparent, rgb(0 0 0 / 0.18) 12%, rgb(0 0 0 / 0.55) 26%, #000 46%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 9%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to left, #000 52%, rgb(0 0 0 / 0.55) 74%, rgb(0 0 0 / 0.18) 88%, transparent),
-    linear-gradient(to top, transparent, #000 18%);
+    linear-gradient(to right, transparent, rgb(0 0 0 / 0.18) 12%, rgb(0 0 0 / 0.55) 26%, #000 46%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 9%);
   mask-composite: intersect;
 }
 
@@ -831,6 +831,8 @@ main,
   .hero__corner { left: auto; right: var(--gutter); bottom: clamp(1.75rem, 5svh, 3rem); align-items: flex-end; text-align: right; }
   .hero__photo {
     top: 2.5rem; /* la cabeza no toca el menú */
+    right: 0;
+    bottom: auto;
     width: 100%;
     height: 62svh;
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 55%, transparent 97%);

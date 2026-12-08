@@ -16,8 +16,8 @@ assets/img/       imágenes de prueba para sustituir
 1. **Fotos**: sustituye los archivos de `assets/img/` por las fotos reales
    **con el mismo nombre**. Cada imagen de prueba lleva escrito su nombre y tamaño.
    - `portada-traje-verde.jpg`: portada (ordenador y móvil), vertical 4:5, con
-     fondo gris liso de estudio. En ordenador ocupa el 30 % de la derecha y se
-     funde con el fondo; el nombre va en el hueco libre de la izquierda.
+     fondo gris liso de estudio. En ordenador va abajo a la derecha, más pequeña
+     (unos 2/3 de alto), y se funde con el fondo por todos los lados; el nombre va en el hueco libre de la izquierda.
      (`portada-ancha.jpg` y `portada-movil.jpg` son las portadas antiguas,
      ya sin usar.)
    - `galeria-01.jpg` … `galeria-10.jpg`: galería. En el carrusel todas se
@@ -46,8 +46,8 @@ el anillo se recalcula solo para cualquier número de fotos.
 
 ## Efectos
 
-- Portada: la foto de César a la derecha (30 % del ancho), fundida con el fondo
-  hacia la izquierda y hacia abajo, y su nombre en el hueco de la izquierda
+- Portada: la foto de César abajo a la derecha, fundida con el fondo por todos
+  los lados, y su nombre en el hueco de la izquierda
   (en móvil, la foto arriba y el nombre debajo, centrado).
   La foto está fija: al bajar se queda detrás de toda la página, difuminada
   y más oscura, como fondo.
