@@ -576,6 +576,8 @@ main,
 .press__list > li:nth-child(4n + 4) { --s: 2.3; grid-column: 6 / span 7; grid-row: 2; justify-self: end; margin-top: clamp(4rem, 9vw, 8rem); }
 /* quinto enlace: en una tercera fila, desplazado hacia el centro y con otro tamaño */
 .press__list > li:nth-child(5) { --s: 1.35; grid-column: 4 / span 5; grid-row: 3; margin-top: clamp(1.5rem, 4vw, 3.5rem); }
+/* sexto: arriba a la derecha de la tercera fila, pequeño-mediano */
+.press__list > li:nth-child(6) { --s: 1; grid-column: 10 / span 3; grid-row: 3; justify-self: end; margin-top: clamp(5.5rem, 12vw, 10.5rem); }
 
 .press__item {
   display: grid;
@@ -634,6 +636,7 @@ main,
   .press__list > li:nth-child(4n + 3) { --s: 1.1; margin-left: 8%; margin-right: 22%; }
   .press__list > li:nth-child(4n + 4) { --s: 1.6; margin-left: 20%; }
   .press__list > li:nth-child(5) { --s: 1.25; margin-left: 12%; margin-right: 10%; }
+  .press__list > li:nth-child(6) { --s: 1; margin-left: 46%; }
 }
 
 /* Foto bajo cada enlace: solo en pantallas táctiles (sin cursor) */
