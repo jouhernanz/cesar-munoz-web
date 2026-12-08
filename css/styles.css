@@ -1,17 +1,23 @@
 /* =========================================================
    César Muñoz: tokens
-   Paleta negra, como el fondo y el traje de su foto de portada:
-   negro, grafito, blanco cálido y bronce (su pelo y su barba).
+   Paleta 60-30-10 sacada de la foto de portada:
+   60 % grafito (el fondo del estudio), 30 % verde salvia (su traje)
+   y 10 % azafrán, el único color vivo (botones, enlaces y detalles).
    el nombre es un logo en PNG (Philosopher Bold estrechada, hecho en Canva); Special Elite (máquina de escribir) para todo lo demás.
    ========================================================= */
 :root {
-  --plato: #080808;     /* negro: color de base */
-  --grafito: #161616;   /* superficies y fondo de carga de las fotos */
-  --directo: #e1283c;   /* punto "en directo" */
-  --foco: #c9a27e;      /* champán: el único acento (etiquetas, botones, contador) */
-  --texto: #f2efe9;     /* blanco cálido */
-  --nube: #9b9893;      /* gris cálido: texto secundario */
-  --linea: rgb(242 239 233 / 0.14);
+  /* 60 %: grafito del fondo del estudio */
+  --plato: #1b1c1e;     /* fondo de toda la página */
+  --grafito: #26282a;   /* superficies y fondo de carga de las fotos */
+  /* 30 %: verde salvia del traje */
+  --salvia: #5d7364;
+  --salvia-hondo: #2c3730; /* barra, pie y paneles */
+  --nube: #a7b8ab;      /* salvia claro: texto secundario */
+  /* 10 %: el único color vivo */
+  --foco: #ffb21e;      /* azafrán: botones, títulos pequeños, contador, enlaces al pasar */
+  --directo: var(--foco); /* el punto "en directo" también es del acento */
+  --texto: #f1efea;     /* blanco de su camiseta */
+  --linea: rgb(167 184 171 / 0.22);
 
   --display: "Noto Serif Display", Didot, "Bodoni 72", Georgia, serif;
   --sans: "Special Elite", "Courier New", Courier, monospace;
@@ -96,7 +102,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   justify-content: space-between;
   gap: 1rem;
   padding: 0.75rem var(--gutter);
-  background: rgb(8 8 8 / 0.4);
+  background: rgb(44 55 48 / 0.72); /* salvia hondo */
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--linea);
@@ -141,8 +147,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   min-height: 34rem;
   overflow: hidden;
   isolation: isolate;
-  /* halo gris detrás de él, como la luz de un estudio */
-  background: radial-gradient(ellipse 55% 65% at 50% 42%, #1d1d1e, var(--plato) 72%);
+  /* luz de estudio detrás de él (a la derecha) y un velo salvia abajo a la izquierda */
+  background:
+    radial-gradient(ellipse 40% 70% at 82% 40%, #313033, transparent 75%),
+    radial-gradient(ellipse 60% 55% at 10% 100%, rgb(93 115 100 / 0.28), transparent 70%),
+    var(--plato);
 }
 
 /* Menú diminuto arriba */
@@ -182,26 +191,26 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .js .top { animation: fade 1s ease 0.9s backwards; }
 
-/* Foto de César a la izquierda: sin recorte, se funde con el negro
-   por arriba y por la derecha */
+/* Foto de César a la derecha: ocupa el 30 % del ancho y se funde con el
+   fondo hacia la izquierda y hacia abajo */
 /* Fija: al bajar se queda detrás de la página, difuminada y más oscura,
    como fondo. El resto de la página va por encima (main y footer, z-index 1) */
 .hero__photo {
   position: fixed;
-  left: 0;
-  bottom: 0;
+  right: 0;
+  top: 0;
   z-index: 0;
-  width: min(50vw, 112svh);
-  height: 78svh;
+  width: 46vw;   /* el 30 % de la derecha nítido y el resto se funde */
+  height: 100svh;
   filter: blur(calc(var(--p) * 18px));
   opacity: calc(1 - var(--p) * 0.62);
   -webkit-mask-image:
-    linear-gradient(to right, #000 52%, transparent 97%),
-    linear-gradient(to bottom, transparent, #000 22%);
+    linear-gradient(to left, #000 52%, rgb(0 0 0 / 0.55) 74%, rgb(0 0 0 / 0.18) 88%, transparent),
+    linear-gradient(to top, transparent, #000 18%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, #000 52%, transparent 97%),
-    linear-gradient(to bottom, transparent, #000 22%);
+    linear-gradient(to left, #000 52%, rgb(0 0 0 / 0.55) 74%, rgb(0 0 0 / 0.18) 88%, transparent),
+    linear-gradient(to top, transparent, #000 18%);
   mask-composite: intersect;
 }
 
@@ -210,18 +219,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 12% 18%;
+  object-position: 46% 22%;
 }
 
 .js .hero__photo { animation: focus-in 1.6s var(--ease) backwards; }
 @keyframes focus-in { from { opacity: 0; filter: blur(24px); } }
 
-/* Nombre, texto y botón en el espacio negro de la derecha */
-/* Nombre, etiqueta y botón, casi en el centro de la pantalla */
+/* Nombre y botón en el espacio libre de la izquierda */
 .hero__text {
   position: absolute;
   top: 50%;
-  left: 60%;
+  left: 34%;
   z-index: 3;
   width: max-content;
   transform: translate(-50%, -50%);
@@ -247,18 +255,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .js .hero__name { animation: name-in 1.4s var(--ease) 0.3s backwards; }
 @keyframes name-in { from { opacity: 0; translate: 0 0.3em; } }
 
-/* Etiqueta pequeña de "en directo", en la esquina inferior derecha */
-/* Esquina inferior derecha: "en directo" y, debajo, a qué se dedica */
+/* Esquina inferior izquierda: "en directo" y, debajo, a qué se dedica
+   (la derecha la ocupa la foto) */
 .hero__corner {
   position: absolute;
-  right: var(--gutter);
+  left: var(--gutter);
   bottom: clamp(1.5rem, 5svh, 3rem);
   z-index: 5;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 0.6rem;
-  text-align: right;
+  text-align: left;
   opacity: calc(1 - var(--p) * 1.4);
 }
 
@@ -295,13 +303,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
   height: 0.3em;
   border-radius: 50%;
   background: var(--directo);
-  box-shadow: 0 0 0 0 rgb(225 40 60 / 0.6);
+  box-shadow: 0 0 0 0 rgb(255 178 30 / 0.6);
   animation: pulse 2s ease-out infinite;
 }
 
 @keyframes pulse {
-  70%  { box-shadow: 0 0 0 0.45rem rgb(225 40 60 / 0); }
-  100% { box-shadow: 0 0 0 0 rgb(225 40 60 / 0); }
+  70%  { box-shadow: 0 0 0 0.45rem rgb(255 178 30 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(255 178 30 / 0); }
 }
 
 @keyframes fade { to { opacity: 1; } }
@@ -311,9 +319,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   align-items: center;
   gap: 0.7em;
   padding: 0.6em 1.2em;
-  border: 1px solid rgb(201 162 126 / 0.7); /* champán */
+  border: 1px solid var(--foco);
   border-radius: 999px;
-  background: rgb(8 8 8 / 0.35);
+  background: rgb(27 28 30 / 0.35);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: var(--texto);
@@ -471,15 +479,15 @@ main,
   width: 2.5rem;
   height: 2.5rem;
   padding: 0;
-  border: 1px solid rgb(242 239 233 / 0.2);
+  border: 1px solid rgb(167 184 171 / 0.35);
   border-radius: 50%;
-  background: rgb(242 239 233 / 0.04);
+  background: rgb(93 115 100 / 0.22);
   color: var(--texto);
   cursor: pointer;
   transition: background 0.3s, border-color 0.3s;
 }
 .gallery__nav svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
-.gallery__nav:hover { background: rgb(242 239 233 / 0.12); border-color: rgb(242 239 233 / 0.45); }
+.gallery__nav:hover { background: var(--salvia); border-color: var(--salvia); }
 
 /* Entrada: el anillo aparece enfocándose al llegar a la galería */
 .js .ring__stage { opacity: 0; transition: opacity 1s var(--ease); }
@@ -667,8 +675,9 @@ main,
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 1rem 2rem;
-  margin: clamp(5rem, 12vw, 9rem) var(--gutter) 0;
-  padding: 1.5rem 0 2rem;
+  margin: clamp(5rem, 12vw, 9rem) 0 0;
+  padding: 1.75rem var(--gutter) 2rem;
+  background: var(--salvia-hondo);
   border-top: 1px solid var(--linea);
 }
 
@@ -711,7 +720,7 @@ main,
 }
 
 .lightbox::backdrop {
-  background: rgb(8 8 8 / 0.8);
+  background: rgb(27 28 30 / 0.8);
   -webkit-backdrop-filter: blur(22px);
   backdrop-filter: blur(22px);
 }
@@ -818,17 +827,16 @@ main,
 /* Móvil: foto arriba, que se funde hacia abajo, y el nombre debajo */
 @media (max-width: 760px) {
   .top__links { gap: 0.9rem; }
-  /* en móvil la esquina de "en directo" baja un poco, a la altura del botón */
-  .hero__corner { bottom: clamp(1.75rem, 5svh, 3rem); }
+  /* en móvil "en directo" vuelve a la derecha, a la altura del botón */
+  .hero__corner { left: auto; right: var(--gutter); bottom: clamp(1.75rem, 5svh, 3rem); align-items: flex-end; text-align: right; }
   .hero__photo {
-    top: 3rem; /* la cabeza no toca el menú */
-    bottom: auto;
+    top: 2.5rem; /* la cabeza no toca el menú */
     width: 100%;
-    height: 52svh;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 55%, transparent 98%);
-    mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 55%, transparent 98%);
+    height: 62svh;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 55%, transparent 97%);
+    mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 55%, transparent 97%);
   }
-  .hero__photo img { object-position: 50% 20%; }
+  .hero__photo img { object-position: 50% 12%; }
   .hero__text {
     top: auto;
     left: 50%;

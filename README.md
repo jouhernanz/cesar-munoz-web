@@ -15,9 +15,11 @@ assets/img/       imágenes de prueba para sustituir
 
 1. **Fotos**: sustituye los archivos de `assets/img/` por las fotos reales
    **con el mismo nombre**. Cada imagen de prueba lleva escrito su nombre y tamaño.
-   - `portada-ancha.jpg`: portada en ordenador, horizontal, con César a la
-     izquierda y fondo oscuro liso: el nombre va en el hueco oscuro de la derecha.
-   - `portada-movil.jpg`: portada en móvil, vertical.
+   - `portada-traje-verde.jpg`: portada (ordenador y móvil), vertical 4:5, con
+     fondo gris liso de estudio. En ordenador ocupa el 30 % de la derecha y se
+     funde con el fondo; el nombre va en el hueco libre de la izquierda.
+     (`portada-ancha.jpg` y `portada-movil.jpg` son las portadas antiguas,
+     ya sin usar.)
    - `galeria-01.jpg` … `galeria-10.jpg`: galería. En el carrusel todas se
      recortan a vertical 4:5 (centradas); en el lightbox se ven enteras.
    Tamaño recomendado: lado largo de 1600 a 2400 px, JPG calidad 75–80.
@@ -44,17 +46,21 @@ el anillo se recalcula solo para cualquier número de fotos.
 
 ## Efectos
 
-- Portada: la foto de César a la izquierda, fundida con el negro, y su nombre
-  casi en el centro (en móvil, la foto arriba y el nombre debajo, centrado).
+- Portada: la foto de César a la derecha (30 % del ancho), fundida con el fondo
+  hacia la izquierda y hacia abajo, y su nombre en el hueco de la izquierda
+  (en móvil, la foto arriba y el nombre debajo, centrado).
   La foto está fija: al bajar se queda detrás de toda la página, difuminada
   y más oscura, como fondo.
 - Tipografías: el nombre es un logotipo hecho en Canva con la letra
   Philosopher Bold estrechada: CÉSAR en mayúsculas altas y, debajo, "Muñoz".
   Está en `assets/img/logo-cesar-munoz.png` (y `@2x`), con fondo transparente.
   Special Elite, de máquina de escribir antigua, para todo lo demás.
-- Paleta negra (`:root` en `css/styles.css`): negro, grafito, blanco cálido,
-  gris cálido, bronce para los enlaces al pasar el ratón y rojo para el punto
-  "en directo".
+- Paleta 60-30-10 (`:root` en `css/styles.css`), sacada de la foto de portada:
+  60 % grafito (el fondo del estudio, `#1b1c1e`), 30 % verde salvia (su traje:
+  barra, pie, botones de la galería y texto secundario) y 10 % azafrán
+  (`#ffb21e`), el único color vivo: botón "Ver galería", títulos pequeños,
+  contador, enlaces al pasar el ratón y el punto "en directo". El texto es el
+  blanco de su camiseta.
 - Al llegar a la galería aparece una barra translúcida que difumina lo de debajo.
 - La galería es un carrusel 3D en anillo que gira solo (se para con el ratón
   encima). Se puede arrastrar, usar las flechas o el teclado; al tocar una foto
