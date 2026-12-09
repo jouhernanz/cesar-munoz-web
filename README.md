@@ -16,8 +16,8 @@ assets/img/       imágenes de prueba para sustituir
 1. **Fotos**: sustituye los archivos de `assets/img/` por las fotos reales
    **con el mismo nombre**. Cada imagen de prueba lleva escrito su nombre y tamaño.
    - `portada.jpg`: portada (ordenador y móvil), vertical 2:3, con
-     fondo gris liso de estudio. En ordenador va abajo a la derecha, más pequeña
-     (unos 2/3 de alto), y se funde con el fondo por todos los lados; el nombre va en el hueco libre de la izquierda.
+     fondo gris liso de estudio. En ordenador va abajo a la izquierda, más pequeña
+     (unos 2/3 de alto), y se funde con el fondo por todos los lados; el nombre va en el hueco libre de la derecha.
      (`portada-ancha.jpg` y `portada-movil.jpg` son las portadas antiguas,
      ya sin usar.)
    - `galeria-01.jpg` … `galeria-20.jpg`: galería (20 fotos). En el carrusel todas se
@@ -50,21 +50,22 @@ el anillo se recalcula solo para cualquier número de fotos.
 
 ## Efectos
 
-- Portada: la foto de César abajo a la derecha, fundida con el fondo por todos
-  los lados, y su nombre en el hueco de la izquierda
+- Portada: la foto de César abajo a la izquierda, fundida con el fondo por todos
+  los lados, y su nombre en el hueco de la derecha
   (en móvil, la foto arriba y el nombre debajo, centrado).
   La foto está fija: al bajar se queda detrás de toda la página, difuminada
   y más oscura, como fondo.
-- Tipografías: el nombre es un logotipo en imagen: CESAR (con remates en
-  espiral y un trazo que une la S con la A) sobre MUÑOZ, en serif de alto
-  contraste. Se recortó del fondo verde de la imagen original y se pasó al
-  blanco del texto. Está en `assets/img/logo-cesar-munoz.png` (y `@2x`), con
-  fondo transparente, y llena el hueco libre de la izquierda de la portada.
+- Tipografías: el nombre es un logotipo en imagen: CÉSAR sobre MUÑOZ,
+  en serif de alto contraste con remates afilados (la cola de la M baja por
+  debajo de la línea). Se recortó del fondo crema de la imagen original y se
+  pasó al blanco del texto. Está en `assets/img/logo-cesar-munoz.png` (y `@2x`), con
+  fondo transparente, y llena el hueco libre de la derecha de la portada.
   Archivo Expanded (ancha, de palo seco) para todo el texto de la web:
   menú, botones, textos, títulos y pie.
   "Ver galería" va sin borde: solo las palabras y la flecha.
 - Paleta 60-30-10 (`:root` en `css/styles.css`), sacada de la foto de portada:
-  60 % grafito (el fondo del estudio, `#1b1c1e`), 30 % verde salvia (su traje:
+  60 % grafito con un punto de verde (`#19201c`; detrás de la foto, una
+  luz gris del color de su fondo para que no se note el borde), 30 % verde salvia (su traje:
   barra, pie, botones de la galería y texto secundario) y 10 % azafrán
   (`#ffb21e`), el único color vivo: botón "Ver galería", títulos pequeños,
   contador, enlaces al pasar el ratón y el punto "en directo". El texto es el

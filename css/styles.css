@@ -8,8 +8,8 @@
    ========================================================= */
 :root {
   /* 60 %: grafito del fondo del estudio */
-  --plato: #1b1c1e;     /* fondo de toda la página */
-  --grafito: #26282a;   /* superficies y fondo de carga de las fotos */
+  --plato: #19201c;     /* fondo de toda la página: grafito con un punto de verde */
+  --grafito: #242c27;   /* superficies y fondo de carga de las fotos */
   /* 30 %: verde salvia del traje */
   --salvia: #5d7364;
   --salvia-hondo: #2c3730; /* barra, pie y paneles */
@@ -157,10 +157,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
   min-height: 34rem;
   overflow: hidden;
   isolation: isolate;
-  /* luz de estudio detrás de él (a la derecha) y un velo salvia abajo a la izquierda */
+  /* luz de estudio gris detrás de él (a la izquierda, del color del fondo de
+     la foto, para que no se note el borde) y el verde salvia detrás del nombre */
   background:
-    radial-gradient(ellipse 40% 70% at 82% 40%, #313033, transparent 75%),
-    radial-gradient(ellipse 60% 55% at 10% 100%, rgb(93 115 100 / 0.28), transparent 70%),
+    radial-gradient(ellipse 30% 62% at 19% 50%, #2a2b2c, transparent 78%),
+    radial-gradient(ellipse 46% 70% at 70% 45%, rgb(93 115 100 / 0.36), transparent 72%),
+    radial-gradient(ellipse 60% 55% at 90% 100%, rgb(93 115 100 / 0.26), transparent 70%),
     var(--plato);
 }
 
@@ -201,13 +203,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .js .top { animation: fade 1s ease 0.9s backwards; }
 
-/* Foto de César a la derecha: ocupa el 30 % del ancho y se funde con el
-   fondo hacia la izquierda y hacia abajo */
+/* Foto de César a la izquierda: ocupa el 30 % del ancho y se funde con el
+   fondo hacia la derecha (hacia el nombre) y por los bordes */
 /* Fija: al bajar se queda detrás de la página, difuminada y más oscura,
    como fondo. El resto de la página va por encima (main y footer, z-index 1) */
 .hero__photo {
   position: fixed;
-  right: 2vw;
+  left: 2vw;
   bottom: 0;
   z-index: 0;
   width: 36vw;   /* más pequeña: unos 2/3 nítidos a la derecha y el resto se funde */
@@ -215,11 +217,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   filter: blur(calc(var(--p) * 18px));
   opacity: calc(1 - var(--p) * 0.62);
   -webkit-mask-image:
-    linear-gradient(to right, transparent, rgb(0 0 0 / 0.18) 12%, rgb(0 0 0 / 0.55) 26%, #000 46%, #000 84%, transparent),
+    linear-gradient(to left, transparent, rgb(0 0 0 / 0.18) 12%, rgb(0 0 0 / 0.55) 26%, #000 46%, #000 84%, transparent),
     linear-gradient(to bottom, transparent, #000 9%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent, rgb(0 0 0 / 0.18) 12%, rgb(0 0 0 / 0.55) 26%, #000 46%, #000 84%, transparent),
+    linear-gradient(to left, transparent, rgb(0 0 0 / 0.18) 12%, rgb(0 0 0 / 0.55) 26%, #000 46%, #000 84%, transparent),
     linear-gradient(to bottom, transparent, #000 9%);
   mask-composite: intersect;
 }
@@ -229,17 +231,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 46% 22%;
+  object-position: 50% 22%;
 }
 
 .js .hero__photo { animation: focus-in 1.6s var(--ease) backwards; }
 @keyframes focus-in { from { opacity: 0; filter: blur(24px); } }
 
-/* Nombre y botón en el espacio libre de la izquierda */
+/* Nombre y botón en el espacio libre de la derecha */
 .hero__text {
   position: absolute;
   top: 50%;
-  left: 32%;
+  left: 67%;
   z-index: 3;
   width: max-content;
   transform: translate(-50%, -50%);
@@ -264,18 +266,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .js .hero__name { animation: name-in 1.4s var(--ease) 0.3s backwards; }
 @keyframes name-in { from { opacity: 0; translate: 0 0.3em; } }
 
-/* Esquina inferior izquierda: "en directo" y, debajo, a qué se dedica
-   (la derecha la ocupa la foto) */
+/* Esquina inferior derecha: "en directo" y, debajo, a qué se dedica
+   (la izquierda la ocupa la foto) */
 .hero__corner {
   position: absolute;
-  left: var(--gutter);
+  right: var(--gutter);
   bottom: clamp(1.5rem, 5svh, 3rem);
   z-index: 5;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
   gap: 0.6rem;
-  text-align: left;
+  text-align: right;
   opacity: calc(1 - var(--p) * 1.4);
 }
 
@@ -937,10 +939,10 @@ main,
 @media (max-width: 760px) {
   .top__links { gap: 0.9rem; }
   /* en móvil "en directo" vuelve a la derecha, a la altura del botón */
-  .hero__corner { left: auto; right: var(--gutter); bottom: clamp(1.75rem, 5svh, 3rem); align-items: flex-end; text-align: right; }
+  .hero__corner { bottom: clamp(1.75rem, 5svh, 3rem); }
   .hero__photo {
     top: 2.5rem; /* la cabeza no toca el menú */
-    right: 0;
+    left: 0;
     bottom: auto;
     width: 100%;
     height: 62svh;
