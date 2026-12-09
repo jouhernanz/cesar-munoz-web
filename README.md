@@ -15,7 +15,7 @@ assets/img/       imágenes de prueba para sustituir
 
 1. **Fotos**: sustituye los archivos de `assets/img/` por las fotos reales
    **con el mismo nombre**. Cada imagen de prueba lleva escrito su nombre y tamaño.
-   - `portada-traje-verde.jpg`: portada (ordenador y móvil), vertical 4:5, con
+   - `portada.jpg`: portada (ordenador y móvil), vertical 2:3, con
      fondo gris liso de estudio. En ordenador va abajo a la derecha, más pequeña
      (unos 2/3 de alto), y se funde con el fondo por todos los lados; el nombre va en el hueco libre de la izquierda.
      (`portada-ancha.jpg` y `portada-movil.jpg` son las portadas antiguas,
