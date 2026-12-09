@@ -269,6 +269,8 @@
       if (thumb && previewImg.getAttribute("src") !== thumb.getAttribute("src")) {
         previewImg.src = thumb.getAttribute("src");
       }
+      // mismo encuadre que la miniatura (p. ej. desde arriba, para no cortar el pelo)
+      if (thumb) previewImg.style.objectPosition = thumb.style.getPropertyValue("--pos").trim();
       // las miniaturas de vídeo horizontales se enseñan apaisadas, sin recortar
       const wide = thumb && Number(thumb.getAttribute("width")) > Number(thumb.getAttribute("height"));
       preview.classList.toggle("is-wide", !!wide);

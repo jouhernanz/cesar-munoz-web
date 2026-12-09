@@ -648,7 +648,7 @@ main,
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  object-position: 50% 30%;
+  object-position: var(--pos, 50% 30%); /* cada foto puede llevar su encuadre en --pos */
   background: var(--grafito);
 }
 
