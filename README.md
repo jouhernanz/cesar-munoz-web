@@ -58,7 +58,7 @@ el anillo se recalcula solo para cualquier número de fotos.
 - Tipografías: el nombre es un logotipo en imagen: CÉSAR sobre MUÑOZ,
   en serif de alto contraste con remates afilados (la cola de la M baja por
   debajo de la línea). Se recortó del fondo crema de la imagen original y se
-  pasó al blanco del texto. Está en `assets/img/logo-cesar-munoz.png` (y `@2x`), con
+  pasó a verde salvia claro (`#86ab8f`, `--hoja`). Está en `assets/img/logo-cesar-munoz.png` (y `@2x`), con
   fondo transparente, y llena el hueco libre de la derecha de la portada.
   Archivo Expanded (ancha, de palo seco) para todo el texto de la web:
   menú, botones, textos, títulos y pie.
