@@ -64,8 +64,8 @@ el anillo se recalcula solo para cualquier número de fotos.
   menú, botones, textos, títulos y pie.
   "Ver galería" va sin borde: solo las palabras y la flecha.
 - Paleta 60-30-10 (`:root` en `css/styles.css`), sacada de la foto de portada:
-  60 % grafito con un punto de verde (`#19201c`; detrás de la foto, una
-  luz gris del color de su fondo para que no se note el borde), 30 % verde salvia (su traje:
+  60 % negro (`#000`; detrás de la foto, una luz gris del color de su
+  fondo para que no se note el borde), 30 % verde salvia (su traje:
   barra, pie, botones de la galería y texto secundario) y 10 % azafrán
   (`#ffb21e`), el único color vivo: botón "Ver galería", títulos pequeños,
   contador, enlaces al pasar el ratón y el punto "en directo". El texto es el

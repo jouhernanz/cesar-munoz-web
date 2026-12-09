@@ -1,17 +1,18 @@
 /* =========================================================
    César Muñoz: tokens
    Paleta 60-30-10 sacada de la foto de portada:
-   60 % grafito (el fondo del estudio), 30 % verde salvia (su traje)
+   60 % negro (el fondo), 30 % verde salvia (el nombre y los detalles)
    y 10 % azafrán, el único color vivo (botones, enlaces y detalles).
    el nombre es un logo en PNG; Archivo Expanded (ancha, de palo seco) para
    todo el texto de la página.
    ========================================================= */
 :root {
-  /* 60 %: grafito del fondo del estudio */
-  --plato: #19201c;     /* fondo de toda la página: grafito con un punto de verde */
-  --grafito: #242c27;   /* superficies y fondo de carga de las fotos */
+  /* 60 %: negro */
+  --plato: #000;        /* fondo de toda la página */
+  --grafito: #161a17;   /* superficies y fondo de carga de las fotos */
   /* 30 %: verde salvia del traje */
   --salvia: #5d7364;
+  --hoja: #86ab8f;      /* verde del nombre (logo): salvia más claro para leerse sobre negro */
   --salvia-hondo: #2c3730; /* barra, pie y paneles */
   --nube: #a7b8ab;      /* salvia claro: texto secundario */
   /* 10 %: el único color vivo */
@@ -157,12 +158,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
   min-height: 34rem;
   overflow: hidden;
   isolation: isolate;
-  /* luz de estudio gris detrás de él (a la izquierda, del color del fondo de
-     la foto, para que no se note el borde) y el verde salvia detrás del nombre */
+  /* negro, con una luz de estudio gris detrás de él (a la izquierda, del
+     color del fondo de la foto, para que no se note el borde) */
   background:
     radial-gradient(ellipse 30% 62% at 19% 50%, #2a2b2c, transparent 78%),
-    radial-gradient(ellipse 46% 70% at 70% 45%, rgb(93 115 100 / 0.36), transparent 72%),
-    radial-gradient(ellipse 60% 55% at 90% 100%, rgb(93 115 100 / 0.26), transparent 70%),
     var(--plato);
 }
 
