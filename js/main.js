@@ -266,6 +266,7 @@
 
     function show(item) {
       const thumb = item.querySelector(".press__thumb");
+      if (!thumb) { hide(); return; } // enlace sin foto: no se enseña la vista previa
       if (thumb && previewImg.getAttribute("src") !== thumb.getAttribute("src")) {
         previewImg.src = thumb.getAttribute("src");
       }

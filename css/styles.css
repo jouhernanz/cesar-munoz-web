@@ -213,16 +213,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
   bottom: 0;
   z-index: 0;
   width: 36vw;   /* más pequeña: unos 2/3 nítidos a la derecha y el resto se funde */
-  height: 82svh;
+  height: 90svh;
+  padding-top: 8svh; /* aire encima del pelo: el fundido de arriba cae aquí y no sobre él */
   filter: blur(calc(var(--p) * 18px));
   opacity: calc(1 - var(--p) * 0.62);
   -webkit-mask-image:
     linear-gradient(to left, transparent, rgb(0 0 0 / 0.18) 12%, rgb(0 0 0 / 0.55) 26%, #000 46%, #000 84%, transparent),
-    linear-gradient(to bottom, transparent, #000 9%);
+    linear-gradient(to bottom, transparent 9%, #000 14%);
   -webkit-mask-composite: source-in;
   mask-image:
     linear-gradient(to left, transparent, rgb(0 0 0 / 0.18) 12%, rgb(0 0 0 / 0.55) 26%, #000 46%, #000 84%, transparent),
-    linear-gradient(to bottom, transparent, #000 9%);
+    linear-gradient(to bottom, transparent 9%, #000 14%);
   mask-composite: intersect;
 }
 
@@ -231,7 +232,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 22%;
+  object-position: 50% 0%; /* si sobra foto, se recorta por abajo, nunca la cabeza */
 }
 
 .js .hero__photo { animation: focus-in 1.6s var(--ease) backwards; }
@@ -941,15 +942,15 @@ main,
   /* en móvil "en directo" vuelve a la derecha, a la altura del botón */
   .hero__corner { bottom: clamp(1.75rem, 5svh, 3rem); }
   .hero__photo {
-    top: 2.5rem; /* la cabeza no toca el menú */
+    top: 0; /* el aire de arriba (padding) separa la cabeza del menú */
     left: 0;
     bottom: auto;
     width: 100%;
     height: 62svh;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 55%, transparent 97%);
-    mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 55%, transparent 97%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 13%, #000 19%, #000 55%, transparent 97%);
+    mask-image: linear-gradient(to bottom, transparent 13%, #000 19%, #000 55%, transparent 97%);
   }
-  .hero__photo img { object-position: 50% 12%; }
+  .hero__photo img { object-position: 50% 0%; }
   .hero__text {
     top: auto;
     left: 50%;
