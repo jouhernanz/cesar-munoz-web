@@ -97,7 +97,7 @@ npx serve .
 
 - Programas de televisión en prensa (El tiempo justo, Así es la vida, Fiesta):
   solo el nombre del programa va en verde: `<span class="press__show">`.
-  El tiempo justo y Fiesta abren un álbum (primero el vídeo, luego las fotos):
+  El tiempo justo (vídeo y fotos) y Fiesta (solo fotos) abren un álbum:
   `data-album` apunta a un `<script type="application/json" id="album-…">` al
   final de `index.html`; las fotos están en `assets/img/el-tiempo-justo/` y
   `assets/img/fiesta/` (01.jpg, 02.jpg…).
@@ -107,3 +107,5 @@ npx serve .
   (`<picture>` con `cabaret-cara.jpg`).
 - `biografia.html`: entradilla y créditos (programa, papel, cadena) y formación.
 - Pie: aviso de privacidad (sin cookies, sin analítica, sin datos guardados).
+- «Secretos de la tele. Lo que nadie te cuenta»: `assets/video/secretos-de-la-tele.mp4`,
+  con el fotograma `assets/img/secretos-de-la-tele.jpg`.

@@ -585,6 +585,8 @@ main,
 .press__list > li:nth-child(7) { --s: 1.95; grid-column: 1 / span 6; grid-row: 4; margin-top: clamp(1rem, 3vw, 2.5rem); }
 /* octavo (Fiesta): cuarta fila, más abajo, mediano y hacia la derecha */
 .press__list > li:nth-child(8) { --s: 1.2; grid-column: 8 / span 4; grid-row: 4; margin-top: clamp(7rem, 15vw, 13rem); }
+/* noveno (Secretos de la tele): quinta fila, grande y hacia el centro */
+.press__list > li:nth-child(9) { --s: 1.65; grid-column: 4 / span 6; grid-row: 5; margin-top: clamp(2.5rem, 6vw, 5rem); }
 
 .press__item {
   display: grid;
@@ -654,6 +656,7 @@ main,
   .press__list > li:nth-child(6) { --s: 1; margin-left: 46%; }
   .press__list > li:nth-child(7) { --s: 1.45; margin-left: 0; margin-right: 12%; }
   .press__list > li:nth-child(8) { --s: 1.1; margin-left: 30%; margin-right: 0; }
+  .press__list > li:nth-child(9) { --s: 1.35; margin-left: 6%; margin-right: 18%; }
 }
 
 /* Foto bajo cada enlace: solo en pantallas táctiles (sin cursor) */

@@ -369,13 +369,23 @@
           </a>
         </li>
         <li>
-          <a class="press__item" href="assets/video/fiesta.mp4" data-album="album-fiesta">
+          <a class="press__item" href="assets/img/fiesta/01.jpg" data-album="album-fiesta">
             <span class="press__title">César Muñoz en <span class="press__show">Fiesta</span></span>
             <span class="press__meta">
               <span class="press__source">Telecinco</span>
               <svg class="press__icon press__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
             </span>
             <img class="press__thumb" style="--pos: 50% 38%" src="assets/img/fiesta.jpg" alt="" loading="lazy" width="1200" height="1600">
+          </a>
+        </li>
+        <li>
+          <!-- Secretos de la tele: el vídeo se abre en el reproductor -->
+          <a class="press__item" href="assets/video/secretos-de-la-tele.mp4" data-video data-poster="assets/img/secretos-de-la-tele.jpg">
+            <span class="press__title">Secretos de la tele. Lo que nadie te cuenta</span>
+            <span class="press__meta">
+              <svg class="press__icon press__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            </span>
+            <img class="press__thumb" style="--pos: 50% 28%" src="assets/img/secretos-de-la-tele.jpg" alt="" loading="lazy" width="480" height="848">
           </a>
         </li>
       </ul>
@@ -400,7 +410,7 @@
     <p class="footer__privacy">Privacidad: esta web no usa cookies ni herramientas de análisis, y no recoge ni guarda datos personales ni metadatos de quien la visita.</p>
   </footer>
 
-  <!-- Álbumes de los programas: primero el vídeo, luego las fotos (assets/img/<programa>/NN.jpg) -->
+  <!-- Álbumes de los programas: el vídeo (si lo hay) y luego las fotos (assets/img/<programa>/NN.jpg) -->
   <script type="application/json" id="album-el-tiempo-justo">
 [
     {"video":"assets/video/el-tiempo-justo.mp4","poster":"assets/img/el-tiempo-justo.jpg","caption":"El tiempo justo · vídeo"},
@@ -425,7 +435,6 @@
   </script>
   <script type="application/json" id="album-fiesta">
 [
-    {"video":"assets/video/fiesta.mp4","poster":"assets/img/fiesta.jpg","caption":"Fiesta · vídeo"},
     {"src":"assets/img/fiesta/01.jpg","alt":"César con las presentadoras en el plató de Fiesta","caption":"Fiesta"},
     {"src":"assets/img/fiesta/02.jpg","alt":"César en el plató de Fiesta","caption":"Fiesta"},
     {"src":"assets/img/fiesta/03.jpg","alt":"César ante el rótulo de Fiesta","caption":"Fiesta"},
