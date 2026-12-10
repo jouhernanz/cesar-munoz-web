@@ -365,7 +365,8 @@ main,
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas:
     "lead  lead"
-    "title bio";
+    "bio   bio"
+    "title title";
   gap: clamp(1.5rem, 2.4vw, 2.25rem) clamp(2rem, 6vw, 6rem);
   align-items: start;
   padding: clamp(4.5rem, 8vw, 7rem) var(--gutter) 0;
@@ -381,7 +382,7 @@ main,
 
 .intro__title {
   grid-area: title;
-  margin: 0;
+  margin: clamp(1.5rem, 4vw, 3.5rem) 0 0; /* justo encima de las fotos, para anunciarlas */
   color: var(--foco);
   font-size: 0.8125rem;
   font-weight: 500;
@@ -492,7 +493,7 @@ main,
   cursor: inherit;
   box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.5);
 }
-.shot.is-front .shot__open { cursor: zoom-in; }
+.shot__open { cursor: zoom-in; } /* cualquier foto se amplía con un clic */
 
 .shot__open img {
   width: 100%;
@@ -921,6 +922,15 @@ main,
 }
 
 .lightbox__img.is-loading { opacity: 0; filter: blur(12px); }
+.lightbox__img[hidden], .lightbox__video[hidden] { display: none; }
+
+/* vídeo dentro del álbum de un programa */
+.lightbox__video {
+  max-width: 100%;
+  max-height: calc(100dvh - 8rem);
+  border-radius: clamp(0.4rem, 0.8vw, 0.7rem);
+  background: #000;
+}
 
 .lightbox__caption {
   margin-top: 0.8rem;
@@ -985,7 +995,7 @@ main,
 @media (max-width: 900px) {
   .intro {
     grid-template-columns: 1fr;
-    grid-template-areas: "lead" "title" "bio";
+    grid-template-areas: "lead" "bio" "title";
   }
   .intro__lead { margin-left: 0; }
   .intro__side { justify-self: start; margin-top: 0; }

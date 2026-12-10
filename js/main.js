@@ -160,12 +160,14 @@
   let dragX0 = 0;
   let startAngle = 0;
   let moved = 0;
+  let downShot = null; // foto donde empezó la pulsación
   let dragLastX = 0;
   let dragLastT = 0;
   stage.addEventListener("pointerdown", (e) => {
     if (e.button !== 0) return;
     dragging = true;
     moved = 0;
+    downShot = e.target.closest(".shot");
     dragX0 = dragLastX = e.clientX;
     startAngle = angle;
     dragLastT = performance.now();
@@ -196,17 +198,28 @@
   stage.addEventListener("pointerup", endDrag);
   stage.addEventListener("pointercancel", endDrag);
 
-  // Un arrastre no cuenta como clic; un clic en una foto lateral la trae al frente
+  // Un arrastre no cuenta como clic. Un clic en cualquier foto la amplía
+  // (y, si era una lateral, el carrusel la trae al frente por detrás)
   stage.addEventListener("click", (e) => {
-    const shot = e.target.closest(".shot");
-    if (moved > 6 || (shot && !shot.classList.contains("is-front"))) {
+    if (moved > 6) {
       e.stopPropagation();
       e.preventDefault();
-      if (moved <= 6 && shot) {
-        const i = shots.indexOf(shot);
-        let d = Math.round(((i * step - angle) % 360 + 540) % 360 - 180) / step;
-        goTo(Math.round(d));
-      }
+      return;
+    }
+    // Con el puntero capturado, el clic llega al escenario y no a la foto:
+    // se lo pasamos al botón de la foto donde empezó la pulsación
+    if (!e.target.closest(".shot__open") && downShot) {
+      e.stopPropagation();
+      const target = downShot;
+      downShot = null;
+      target.querySelector(".shot__open").click();
+      return;
+    }
+    const shot = e.target.closest(".shot");
+    if (shot && !shot.classList.contains("is-front")) {
+      const i = shots.indexOf(shot);
+      let d = Math.round(((i * step - angle) % 360 + 540) % 360 - 180) / step;
+      goTo(Math.round(d));
     }
   }, true);
 
@@ -334,48 +347,81 @@
   if (!box || typeof box.showModal !== "function") return; // sin <dialog>: la página sigue siendo usable
 
   const img = box.querySelector(".lightbox__img");
+  const vid = box.querySelector(".lightbox__video");
   const caption = box.querySelector(".lightbox__caption");
   const count = box.querySelector(".lightbox__count");
   let current = 0;
   let opener = null;
 
-  const items = shots.map((shot) => {
+  // La galería; los álbumes de los programas (vídeo y fotos) usan el mismo visor
+  const gallery_items = shots.map((shot) => {
     const i = shot.querySelector("img");
     const cap = shot.querySelector("figcaption");
     return { src: i.currentSrc || i.src, alt: i.alt, caption: cap ? cap.textContent : "" };
   });
+  let items = gallery_items;
 
-  function show(index) {
-    current = (index + items.length) % items.length;
-    const item = items[current];
-    img.classList.add("is-loading");
-    img.onload = () => img.classList.remove("is-loading");
-    img.src = item.src;
-    img.alt = item.alt;
-    caption.textContent = item.caption;
-    count.textContent = `${current + 1} / ${items.length}`;
-    new Image().src = items[(current + 1) % items.length].src; // precarga la siguiente
+  function stopVideo() {
+    vid.pause();
+    vid.removeAttribute("src");
+    vid.load();
   }
 
-  function open(index, trigger) {
+  function showItem(index) {
+    current = (index + items.length) % items.length;
+    const item = items[current];
+    if (item.video) {
+      img.hidden = true;
+      vid.hidden = false;
+      vid.poster = item.poster || "";
+      vid.src = item.video;
+      vid.play().catch(() => {}); // si el navegador no deja empezar solo, queda el botón de play
+    } else {
+      if (!vid.hidden) { stopVideo(); vid.hidden = true; }
+      img.hidden = false;
+      img.classList.add("is-loading");
+      img.onload = () => img.classList.remove("is-loading");
+      img.src = item.src;
+      img.alt = item.alt;
+    }
+    caption.textContent = item.caption;
+    count.textContent = `${current + 1} / ${items.length}`;
+    const next = items[(current + 1) % items.length];
+    if (next.src) new Image().src = next.src; // precarga la siguiente
+  }
+
+  function openBox(list, index, trigger) {
+    items = list;
     opener = trigger;
-    show(index);
+    showItem(index);
     box.showModal();
     document.body.style.overflow = "hidden";
   }
 
   box.addEventListener("close", () => {
+    if (!vid.hidden) { stopVideo(); vid.hidden = true; }
     document.body.style.overflow = "";
     if (opener) opener.focus();
   });
 
   shots.forEach((shot, i) => {
-    shot.querySelector(".shot__open").addEventListener("click", (e) => open(i, e.currentTarget));
+    shot.querySelector(".shot__open").addEventListener("click", (e) => openBox(gallery_items, i, e.currentTarget));
+  });
+
+  // Botones de prensa con álbum (El tiempo justo, Fiesta)
+  document.querySelectorAll("a[data-album]").forEach((link) => {
+    const data = document.getElementById(link.dataset.album);
+    if (!data) return;
+    const list = JSON.parse(data.textContent);
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      openBox(list, 0, link);
+    });
   });
 
   box.querySelector(".lightbox__close").addEventListener("click", () => box.close());
-  box.querySelector(".lightbox__prev").addEventListener("click", () => show(current - 1));
-  box.querySelector(".lightbox__next").addEventListener("click", () => show(current + 1));
+  box.querySelector(".lightbox__prev").addEventListener("click", () => showItem(current - 1));
+  box.querySelector(".lightbox__next").addEventListener("click", () => showItem(current + 1));
 
   // Clic fuera de la imagen cierra
   box.addEventListener("click", (e) => {
@@ -383,17 +429,19 @@
   });
 
   box.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") show(current + 1);
-    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") showItem(current + 1);
+    if (e.key === "ArrowLeft") showItem(current - 1);
   });
 
   // Deslizar en móvil
   let startX = null;
-  box.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener("touchstart", (e) => {
+    startX = e.target === vid ? null : e.touches[0].clientX; // en el vídeo, el dedo es para sus controles
+  }, { passive: true });
   box.addEventListener("touchend", (e) => {
     if (startX === null) return;
     const dx = e.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 50) showItem(current + (dx < 0 ? 1 : -1));
     startX = null;
   });
 })();

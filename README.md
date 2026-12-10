@@ -97,7 +97,11 @@ npx serve .
 
 - Programas de televisión en prensa (El tiempo justo, Así es la vida, Fiesta):
   solo el nombre del programa va en verde: `<span class="press__show">`.
-  Sus vídeos están en `assets/video` y se abren en el reproductor (`data-video`).
+  El tiempo justo y Fiesta abren un álbum (primero el vídeo, luego las fotos):
+  `data-album` apunta a un `<script type="application/json" id="album-…">` al
+  final de `index.html`; las fotos están en `assets/img/el-tiempo-justo/` y
+  `assets/img/fiesta/` (01.jpg, 02.jpg…).
+- Galería: un clic en cualquier foto la amplía.
 - Encuadre de cada miniatura de prensa en el móvil: `style="--pos: X% Y%"`
   en la imagen. Cabaret usa además un recorte solo de la cara en el móvil
   (`<picture>` con `cabaret-cara.jpg`).

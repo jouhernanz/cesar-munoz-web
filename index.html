@@ -357,8 +357,9 @@
           </a>
         </li>
         <li>
-          <!-- Programas de televisión: solo el nombre del programa va en verde (press__show) -->
-          <a class="press__item" href="assets/video/el-tiempo-justo.mp4" data-video data-poster="assets/img/el-tiempo-justo.jpg">
+          <!-- Programas de televisión: solo el nombre del programa va en verde (press__show).
+               Abren un álbum (vídeo y fotos); su lista está al final, en <script id="album-…"> -->
+          <a class="press__item" href="assets/video/el-tiempo-justo.mp4" data-album="album-el-tiempo-justo">
             <span class="press__title">César Muñoz en <span class="press__show">El tiempo justo</span></span>
             <span class="press__meta">
               <span class="press__source">Telecinco</span>
@@ -368,7 +369,7 @@
           </a>
         </li>
         <li>
-          <a class="press__item" href="assets/video/fiesta.mp4" data-video data-poster="assets/img/fiesta.jpg">
+          <a class="press__item" href="assets/video/fiesta.mp4" data-album="album-fiesta">
             <span class="press__title">César Muñoz en <span class="press__show">Fiesta</span></span>
             <span class="press__meta">
               <span class="press__source">Telecinco</span>
@@ -399,9 +400,45 @@
     <p class="footer__privacy">Privacidad: esta web no usa cookies ni herramientas de análisis, y no recoge ni guarda datos personales ni metadatos de quien la visita.</p>
   </footer>
 
+  <!-- Álbumes de los programas: primero el vídeo, luego las fotos (assets/img/<programa>/NN.jpg) -->
+  <script type="application/json" id="album-el-tiempo-justo">
+[
+    {"video":"assets/video/el-tiempo-justo.mp4","poster":"assets/img/el-tiempo-justo.jpg","caption":"El tiempo justo · vídeo"},
+    {"src":"assets/img/el-tiempo-justo/01.jpg","alt":"César en el plató de El tiempo justo","caption":"El tiempo justo"},
+    {"src":"assets/img/el-tiempo-justo/02.jpg","alt":"César con una colaboradora en el plató","caption":"El tiempo justo"},
+    {"src":"assets/img/el-tiempo-justo/03.jpg","alt":"César con los presentadores ante el rótulo de El tiempo justo","caption":"El tiempo justo"},
+    {"src":"assets/img/el-tiempo-justo/04.jpg","alt":"El plató de El tiempo justo, con las cámaras","caption":"El tiempo justo"},
+    {"src":"assets/img/el-tiempo-justo/05.jpg","alt":"César en el plató, desde el control de cámaras","caption":"El tiempo justo"},
+    {"src":"assets/img/el-tiempo-justo/06.jpg","alt":"César y Joaquín Prat en pantalla","caption":"El tiempo justo"},
+    {"src":"assets/img/el-tiempo-justo/07.jpg","alt":"Selfi de César con compañeras del programa","caption":"El tiempo justo"},
+    {"src":"assets/img/el-tiempo-justo/08.jpg","alt":"Selfi de César con el equipo del programa","caption":"El tiempo justo"},
+    {"src":"assets/img/el-tiempo-justo/09.jpg","alt":"César en el plató durante el directo","caption":"El tiempo justo"},
+    {"src":"assets/img/el-tiempo-justo/10.jpg","alt":"Selfi de César en el plató","caption":"El tiempo justo"},
+    {"src":"assets/img/el-tiempo-justo/11.jpg","alt":"César en el plató, detrás de una cámara","caption":"El tiempo justo"},
+    {"src":"assets/img/el-tiempo-justo/12.jpg","alt":"César rompe una piñata en el plató","caption":"El tiempo justo"},
+    {"src":"assets/img/el-tiempo-justo/13.jpg","alt":"La mesa del programa, con César","caption":"El tiempo justo"},
+    {"src":"assets/img/el-tiempo-justo/14.jpg","alt":"César con colaboradoras en el plató","caption":"El tiempo justo"},
+    {"src":"assets/img/el-tiempo-justo/15.jpg","alt":"Selfi de César con el equipo en el plató","caption":"El tiempo justo"},
+    {"src":"assets/img/el-tiempo-justo/16.jpg","alt":"César y colaboradores en el plató","caption":"El tiempo justo"},
+    {"src":"assets/img/el-tiempo-justo/17.jpg","alt":"César en el camerino","caption":"El tiempo justo"}
+  ]
+  </script>
+  <script type="application/json" id="album-fiesta">
+[
+    {"video":"assets/video/fiesta.mp4","poster":"assets/img/fiesta.jpg","caption":"Fiesta · vídeo"},
+    {"src":"assets/img/fiesta/01.jpg","alt":"César con las presentadoras en el plató de Fiesta","caption":"Fiesta"},
+    {"src":"assets/img/fiesta/02.jpg","alt":"César en el plató de Fiesta","caption":"Fiesta"},
+    {"src":"assets/img/fiesta/03.jpg","alt":"César ante el rótulo de Fiesta","caption":"Fiesta"},
+    {"src":"assets/img/fiesta/04.jpg","alt":"César con las presentadoras ante la pantalla del plató","caption":"Fiesta"},
+    {"src":"assets/img/fiesta/05.jpg","alt":"César en el plató de Fiesta durante el programa","caption":"Fiesta"},
+    {"src":"assets/img/fiesta/06.jpg","alt":"César con una compañera en el plató","caption":"Fiesta"}
+  ]
+  </script>
+
   <dialog class="lightbox" aria-label="Imagen ampliada">
     <figure class="lightbox__figure">
       <img class="lightbox__img" src="" alt="">
+      <video class="lightbox__video" controls playsinline preload="none" hidden></video>
       <figcaption class="lightbox__caption"></figcaption>
     </figure>
     <p class="lightbox__count" aria-live="polite"></p>
