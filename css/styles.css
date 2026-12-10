@@ -636,6 +636,8 @@ main,
 .press__show { color: var(--hoja); }
 /* el recorte del móvil (picture) no cambia la rejilla del enlace */
 .press__item picture { display: contents; }
+/* enlace que ya no lleva a ningún sitio (Cabaret): se ve igual, pero no se pulsa */
+.press__item--sin-enlace { cursor: default; }
 .press__item:hover .press__icon,
 .press__item:focus-visible .press__icon { color: var(--foco); transform: translate(3px, -3px); }
 
