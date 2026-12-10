@@ -631,13 +631,9 @@ main,
 .press__item:hover .press__title,
 .press__item:focus-visible .press__title { opacity: 1; }
 
-/* Programas de televisión: el título y la cadena en un color de la paleta,
-   para distinguirlos de las entrevistas y los vídeos propios */
-.press__item--verde { --tv: var(--hoja); }
-.press__item--azafran { --tv: var(--foco); }
-.press__item--tv .press__title { color: var(--tv); opacity: 1; }
-.press__item--tv .press__source { color: var(--tv); }
-.press__item--tv .press__thumb { outline: 1px solid var(--tv); outline-offset: 4px; }
+/* Programas de televisión (El tiempo justo, Así es la vida, Fiesta): solo el
+   nombre del programa cambia de color, al verde de la paleta */
+.press__show { color: var(--hoja); }
 /* el recorte del móvil (picture) no cambia la rejilla del enlace */
 .press__item picture { display: contents; }
 .press__item:hover .press__icon,

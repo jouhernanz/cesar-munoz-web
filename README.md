@@ -95,10 +95,9 @@ que hace falta conexión para verlas. Para servirla como en GitHub Pages:
 npx serve .
 ```
 
-- Programas de televisión en prensa (El tiempo justo, Fiesta): clase
-  `press__item--tv` más `press__item--verde` o `press__item--azafran`;
-  el título y la cadena van en ese color de la paleta. Sus vídeos están en
-  `assets/video` y se abren en el reproductor (`data-video`).
+- Programas de televisión en prensa (El tiempo justo, Así es la vida, Fiesta):
+  solo el nombre del programa va en verde: `<span class="press__show">`.
+  Sus vídeos están en `assets/video` y se abren en el reproductor (`data-video`).
 - Encuadre de cada miniatura de prensa en el móvil: `style="--pos: X% Y%"`
   en la imagen. Cabaret usa además un recorte solo de la cara en el móvil
   (`<picture>` con `cabaret-cara.jpg`).
