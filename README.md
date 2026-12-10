@@ -107,5 +107,6 @@ npx serve .
   (`<picture>` con `cabaret-cara.jpg`).
 - `biografia.html`: entradilla y créditos (programa, papel, cadena) y formación.
 - Pie: aviso de privacidad (sin cookies, sin analítica, sin datos guardados).
-- «Secretos de la tele. Lo que nadie te cuenta»: `assets/video/secretos-de-la-tele.mp4`,
-  con el fotograma `assets/img/secretos-de-la-tele.jpg`.
+- «Secretos de la tele Lo que nadie te cuenta»: `assets/video/secretos-de-la-tele.mp4`,
+  foto del botón `assets/img/secretos-de-la-tele-boton.jpg` y fotograma del vídeo
+  `assets/img/secretos-de-la-tele.jpg`.
