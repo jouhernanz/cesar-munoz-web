@@ -103,8 +103,7 @@ npx serve .
   `assets/img/fiesta/` (01.jpg, 02.jpg…).
 - Galería: un clic en cualquier foto la amplía.
 - Encuadre de cada miniatura de prensa en el móvil: `style="--pos: X% Y%"`
-  en la imagen. Cabaret usa además un recorte solo de la cara en el móvil
-  (`<picture>` con `cabaret-cara.jpg`).
+  en la imagen.
 - `biografia.html`: entradilla y créditos (programa, papel, cadena) y formación.
 - Pie: aviso de privacidad (sin cookies, sin analítica, sin datos guardados).
 - «Secretos de la tele Lo que nadie te cuenta»: `assets/video/secretos-de-la-tele.mp4`,
