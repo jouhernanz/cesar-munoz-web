@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mi biografía · César Muñoz</title>
-  <meta name="description" content="Biografía de César Muñoz, presentador de televisión y creador digital.">
+  <title>Biografía · César Muñoz</title>
+  <meta name="description" content="Biografía de César Muñoz (Mérida, 1990), periodista y presentador de televisión: El tiempo justo, Así es la vida, Fiesta y más.">
   <meta name="theme-color" content="#000000">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,15 +24,37 @@
   </nav>
 
   <!--
-    Biografía. Sustituye el párrafo provisional por el texto definitivo:
-    cada párrafo en su propio <p>.
+    Biografía, como la de un profesional de televisión: entradilla en tercera
+    persona, créditos por programa (programa, papel, cadena) y formación.
   -->
   <main class="bio" id="top">
     <a class="bio__back" href="index.html#prensa">← Volver</a>
-    <h1 class="bio__title">Mi biografía</h1>
+    <h1 class="bio__title">Biografía</h1>
     <div class="bio__text">
-      <p>Muy pronto, la historia de César contada por él mismo.</p>
+      <p class="bio__lead">César Muñoz (Mérida, 1990) es periodista y presentador de televisión, con más de una década de experiencia en información, actualidad y entretenimiento.</p>
+      <p>Destaca por su naturalidad ante la cámara y su dominio de los formatos en directo. Tiene un perfil transversal: actualidad, crónica social, entrevista y humor, dentro y fuera del plató.</p>
     </div>
+
+    <section class="credits" aria-labelledby="tv">
+      <h2 class="credits__heading" id="tv">Televisión</h2>
+      <ul class="credits__list">
+        <li class="credits__row"><span class="credits__show">El tiempo justo</span><span class="credits__role">Copresentador, junto a Joaquín Prat</span><span class="credits__channel">Telecinco</span></li>
+        <li class="credits__row"><span class="credits__show">Así es la vida</span><span class="credits__role">Copresentador, junto a Sandra Barneda</span><span class="credits__channel">Telecinco</span></li>
+        <li class="credits__row"><span class="credits__show">Fiesta</span><span class="credits__role">Presentador sustituto</span><span class="credits__channel">Telecinco</span></li>
+        <li class="credits__row"><span class="credits__show">Lo que te rondaré y Dos de tarde</span><span class="credits__role">Presentador y subdirector</span><span class="credits__channel">Canal Extremadura</span></li>
+        <li class="credits__row"><span class="credits__show">Callejeros, Callejeros Viajeros y Ola Ola</span><span class="credits__role">Redactor y reportero</span><span class="credits__channel">Cuatro</span></li>
+        <li class="credits__row"><span class="credits__show">España Directo</span><span class="credits__role">Redactor y reportero</span><span class="credits__channel">TVE</span></li>
+        <li class="credits__row"><span class="credits__show">Aquí en Madrid y Madrid Directo</span><span class="credits__role">Redactor y reportero</span><span class="credits__channel">Telemadrid</span></li>
+        <li class="credits__row"><span class="credits__show">Liarla Pardo y La Roca</span><span class="credits__role">Redactor y reportero</span><span class="credits__channel">laSexta</span></li>
+      </ul>
+    </section>
+
+    <section class="credits" aria-labelledby="formacion">
+      <h2 class="credits__heading" id="formacion">Formación</h2>
+      <ul class="credits__list">
+        <li class="credits__row"><span class="credits__show">Grado en Periodismo</span><span class="credits__role">Universidad Carlos III de Madrid</span><span class="credits__channel">2008–2012</span></li>
+      </ul>
+    </section>
   </main>
 
   <footer class="footer">
@@ -44,6 +66,8 @@
       <a class="link" href="index.html">Inicio</a>
     </nav>
     <p class="footer__note">Representante TV: Telegenia. Representación redes: SPTalents</p>
+    <!-- Aviso de privacidad: la web no usa cookies, analítica ni formularios -->
+    <p class="footer__privacy">Privacidad: esta web no usa cookies ni herramientas de análisis, y no recoge ni guarda datos personales ni metadatos de quien la visita.</p>
   </footer>
 
 </body>

@@ -580,6 +580,10 @@ main,
 .press__list > li:nth-child(5) { --s: 1.35; grid-column: 4 / span 5; grid-row: 3; margin-top: clamp(1.5rem, 4vw, 3.5rem); }
 /* sexto: arriba a la derecha de la tercera fila, pequeño-mediano */
 .press__list > li:nth-child(6) { --s: 1; grid-column: 10 / span 3; grid-row: 3; justify-self: end; margin-top: clamp(5.5rem, 12vw, 10.5rem); }
+/* séptimo (El tiempo justo): cuarta fila, grande y pegado a la izquierda */
+.press__list > li:nth-child(7) { --s: 1.95; grid-column: 1 / span 6; grid-row: 4; margin-top: clamp(1rem, 3vw, 2.5rem); }
+/* octavo (Fiesta): cuarta fila, más abajo, mediano y hacia la derecha */
+.press__list > li:nth-child(8) { --s: 1.2; grid-column: 8 / span 4; grid-row: 4; margin-top: clamp(7rem, 15vw, 13rem); }
 
 .press__item {
   display: grid;
@@ -626,6 +630,16 @@ main,
 
 .press__item:hover .press__title,
 .press__item:focus-visible .press__title { opacity: 1; }
+
+/* Programas de televisión: el título y la cadena en un color de la paleta,
+   para distinguirlos de las entrevistas y los vídeos propios */
+.press__item--verde { --tv: var(--hoja); }
+.press__item--azafran { --tv: var(--foco); }
+.press__item--tv .press__title { color: var(--tv); opacity: 1; }
+.press__item--tv .press__source { color: var(--tv); }
+.press__item--tv .press__thumb { outline: 1px solid var(--tv); outline-offset: 4px; }
+/* el recorte del móvil (picture) no cambia la rejilla del enlace */
+.press__item picture { display: contents; }
 .press__item:hover .press__icon,
 .press__item:focus-visible .press__icon { color: var(--foco); transform: translate(3px, -3px); }
 
@@ -639,6 +653,8 @@ main,
   .press__list > li:nth-child(4n + 4) { --s: 1.6; margin-left: 20%; }
   .press__list > li:nth-child(5) { --s: 1.25; margin-left: 12%; margin-right: 10%; }
   .press__list > li:nth-child(6) { --s: 1; margin-left: 46%; }
+  .press__list > li:nth-child(7) { --s: 1.45; margin-left: 0; margin-right: 12%; }
+  .press__list > li:nth-child(8) { --s: 1.1; margin-left: 30%; margin-right: 0; }
 }
 
 /* Foto bajo cada enlace: solo en pantallas táctiles (sin cursor) */
@@ -727,6 +743,36 @@ main,
   color: var(--texto);
 }
 .bio__text p { margin: 0 0 1.2em; max-width: 62ch; }
+.bio__lead { font-size: 1.15em; color: var(--texto); }
+
+/* Créditos: una fila por programa (programa, papel, cadena), como en un CV de televisión */
+.credits { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.credits__heading {
+  margin: 0 0 1rem;
+  color: var(--foco);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.credits__list { margin: 0; padding: 0; list-style: none; }
+.credits__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 0.25rem 1.5rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--linea);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.credits__row:last-child { border-bottom: 1px solid var(--linea); }
+.credits__show { font-weight: 500; color: var(--hoja); }
+.credits__role { color: var(--texto); }
+.credits__channel { color: var(--nube); text-align: right; }
+@media (max-width: 640px) {
+  .credits__row { grid-template-columns: 1fr auto; }
+  .credits__show { grid-column: 1 / -1; }
+}
 
 /* =========================================================
    Pie
@@ -761,6 +807,18 @@ main,
   grid-column: 1 / -1;
   margin: 0;
   font-size: 0.75rem;
+  color: var(--nube);
+}
+
+/* Aviso de privacidad: la letra más pequeña del pie, separado por una línea */
+.footer__privacy {
+  grid-column: 1 / -1;
+  max-width: 70ch;
+  margin: 0.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--linea);
+  font-size: 0.6875rem;
+  line-height: 1.5;
   color: var(--nube);
 }
 
@@ -958,6 +1016,9 @@ main,
   }
   .hero__logo { width: 86vw; }
   .role { font-size: 0.5rem; }
+  /* "Galería" baja hasta justo encima de las fotos, para anunciarlas */
+  .intro { grid-template-areas: "lead" "bio" "title"; }
+  .intro__title { margin-top: clamp(1.5rem, 7vw, 2.5rem); }
 }
 
 @media (max-width: 400px) {

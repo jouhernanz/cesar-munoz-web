@@ -20,7 +20,7 @@ assets/img/       imágenes de prueba para sustituir
      (unos 2/3 de alto), y se funde con el fondo por todos los lados; el nombre va en el hueco libre de la derecha.
      (`portada-ancha.jpg` y `portada-movil.jpg` son las portadas antiguas,
      ya sin usar.)
-   - `galeria-01.jpg` … `galeria-20.jpg`: galería (20 fotos). En el carrusel todas se
+   - `galeria-01.jpg` … `galeria-23.jpg`: galería (23 fotos). En el carrusel todas se
      recortan a vertical 4:5 (centradas); en el lightbox se ven enteras.
    Tamaño recomendado: lado largo de 1600 a 2400 px, JPG calidad 75–80.
 2. **Textos** en `index.html`:
@@ -94,3 +94,13 @@ que hace falta conexión para verlas. Para servirla como en GitHub Pages:
 ```
 npx serve .
 ```
+
+- Programas de televisión en prensa (El tiempo justo, Fiesta): clase
+  `press__item--tv` más `press__item--verde` o `press__item--azafran`;
+  el título y la cadena van en ese color de la paleta. Sus vídeos están en
+  `assets/video` y se abren en el reproductor (`data-video`).
+- Encuadre de cada miniatura de prensa en el móvil: `style="--pos: X% Y%"`
+  en la imagen. Cabaret usa además un recorte solo de la cara en el móvil
+  (`<picture>` con `cabaret-cara.jpg`).
+- `biografia.html`: entradilla y créditos (programa, papel, cadena) y formación.
+- Pie: aviso de privacidad (sin cookies, sin analítica, sin datos guardados).

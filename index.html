@@ -244,6 +244,27 @@
         <figcaption>Sesión de fotos</figcaption>
       </figure>
 
+      <figure class="shot g-21">
+        <button class="shot__open" type="button" aria-label="Ampliar: junto a una cámara de televisión">
+          <img src="assets/img/galeria-21.jpg" alt="César Muñoz con americana verde y camiseta blanca, apoyado junto a una cámara en un plató" loading="lazy" width="1066" height="1600">
+        </button>
+        <figcaption>En el plató</figcaption>
+      </figure>
+
+      <figure class="shot g-22">
+        <button class="shot__open" type="button" aria-label="Ampliar: ante el rótulo del programa">
+          <img src="assets/img/galeria-22.jpg" alt="César Muñoz sonriente, con camisa estampada en blanco y negro, ante el rótulo de «El tiempo justo»" loading="lazy" width="1600" height="1066">
+        </button>
+        <figcaption>«El tiempo justo»</figcaption>
+      </figure>
+
+      <figure class="shot g-23">
+        <button class="shot__open" type="button" aria-label="Ampliar: camisa rosa y vaqueros">
+          <img src="assets/img/galeria-23.jpg" alt="César Muñoz con camisa rosa y vaqueros en el photocall de «Toy Story», junto a la figura de Woody" loading="lazy" width="1066" height="1600">
+        </button>
+        <figcaption>Photocall de «Toy Story»</figcaption>
+      </figure>
+
       </div></div>
       <div class="gallery__bar">
         <button class="gallery__nav" type="button" data-step="-1" aria-label="Foto anterior">
@@ -284,8 +305,12 @@
               <span class="press__year">2025</span>
               <svg class="press__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
             </span>
-            <!-- fotograma guardado aquí: el vídeo ya no está en YouTube -->
-            <img class="press__thumb" src="assets/img/cabaret.jpg" alt="" loading="lazy" width="746" height="418">
+            <!-- fotograma guardado aquí: el vídeo ya no está en YouTube.
+                 En el móvil, un recorte más cerrado, solo la cara -->
+            <picture>
+              <source media="(hover: none), (pointer: coarse)" srcset="assets/img/cabaret-cara.jpg">
+              <img class="press__thumb" src="assets/img/cabaret.jpg" alt="" loading="lazy" width="746" height="418">
+            </picture>
           </a>
         </li>
         <li>
@@ -297,7 +322,7 @@
               <span class="press__year">2024</span>
               <svg class="press__icon press__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
             </span>
-            <img class="press__thumb" src="assets/img/videobook-2024.jpg" alt="" loading="lazy" width="848" height="480">
+            <img class="press__thumb" src="assets/img/videobook-plato.jpg" alt="" loading="lazy" width="1140" height="641">
           </a>
         </li>
         <li>
@@ -332,6 +357,27 @@
             <img class="press__thumb" src="assets/img/asi-es-la-vida-plato.jpg" alt="" loading="lazy" width="1480" height="832">
           </a>
         </li>
+        <li>
+          <!-- Programas de televisión: cada uno con su color de la paleta (verde y azafrán) -->
+          <a class="press__item press__item--tv press__item--verde" href="assets/video/el-tiempo-justo.mp4" data-video data-poster="assets/img/el-tiempo-justo.jpg">
+            <span class="press__title">César Muñoz en El tiempo justo</span>
+            <span class="press__meta">
+              <span class="press__source">Telecinco</span>
+              <svg class="press__icon press__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            </span>
+            <img class="press__thumb" style="--pos: 50% 0%" src="assets/img/el-tiempo-justo.jpg" alt="" loading="lazy" width="1600" height="1066">
+          </a>
+        </li>
+        <li>
+          <a class="press__item press__item--tv press__item--azafran" href="assets/video/fiesta.mp4" data-video data-poster="assets/img/fiesta.jpg">
+            <span class="press__title">César Muñoz en Fiesta</span>
+            <span class="press__meta">
+              <span class="press__source">Telecinco</span>
+              <svg class="press__icon press__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            </span>
+            <img class="press__thumb" style="--pos: 50% 38%" src="assets/img/fiesta.jpg" alt="" loading="lazy" width="1200" height="1600">
+          </a>
+        </li>
       </ul>
 
       <!-- Foto flotante (solo ordenador); main.js la rellena -->
@@ -350,6 +396,8 @@
       <a class="link" href="#top">Volver arriba</a>
     </nav>
     <p class="footer__note">Representante TV: Telegenia. Representación redes: SPTalents</p>
+    <!-- Aviso de privacidad: la web no usa cookies, analítica ni formularios -->
+    <p class="footer__privacy">Privacidad: esta web no usa cookies ni herramientas de análisis, y no recoge ni guarda datos personales ni metadatos de quien la visita.</p>
   </footer>
 
   <dialog class="lightbox" aria-label="Imagen ampliada">
